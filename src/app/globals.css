@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+/* Design tokens from docs/DESIGN.md. The site is dark only. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #0b0a08;
+  --panel: #15130f;
+  --ink: #f2ece0;
+  --muted: #a29a8a;
+  --line: #2e2920;
+  --accent: #d4a93c;
+  --on-accent: #0b0a08;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg);
+  --color-panel: var(--panel);
+  --color-foreground: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains-mono);
+  --ease-out-expo: var(--ease-out-expo);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Masked line rise: each .rise-line clips its child, which slides up into view. */
+.rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.rise-line > span {
+  display: block;
+  animation: rise 1100ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+/* Blur-rise for supporting copy. */
+.blur-in {
+  animation: blur-in 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 350ms);
+}
+@keyframes blur-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+/* An app screen assembling: wipes down while it comes into focus. */
+@keyframes assemble {
+  from { clip-path: inset(0 0 100% 0); filter: blur(14px) saturate(0); transform: scale(1.04); }
+  60% { filter: blur(3px) saturate(0.6); }
+  to { clip-path: inset(0); filter: none; transform: none; }
+}
+
+.press {
+  transition: transform 150ms var(--ease-out-expo), background-color 200ms ease, color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-line > span,
+  .blur-in {
+    animation: fade-in 400ms ease both;
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

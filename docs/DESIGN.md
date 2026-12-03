@@ -23,7 +23,9 @@ The chosen preview is kept as a working mock-up at `/previews/q` (`src/app/previ
 | `_parts/Timeline.tsx` | Horizontal "How I got here" timeline |
 | `_parts/StackMarquee.tsx` | Drifting tech stack rows |
 
-App screenshots are in `public/previews/apps/`.
+App screenshots are in `public/apps/` (shared with the real site).
+
+The real site builds from these parts in `src/components/` (see `docs/SETUP.md`); the mock-up itself is left unchanged.
 
 ## Colour tokens
 
@@ -84,7 +86,11 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Hover/press:** buttons scale to 0.97 when pressed; links and cards change colour on hover.
 - **Reduced motion:** no pin or zoom, the stack rows and prompt stand still, entrances fade only.
 
-## Open points for milestone 3
+## Decisions
 
-- The plan lists light/dark mode, but the chosen design is dark only. Decide whether a light theme is still wanted.
+- Dark only: no light theme (milestone 3, 2026-12-04).
+
+## Open points
+
+- The header nav is hidden on phones, as in the mock-up. A phone menu needs a design decision (previews) before the sections it links to exist.
 - Replace the placeholder name and email.
