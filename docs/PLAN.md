@@ -1,0 +1,13 @@
+# Plan / Milestones
+- [x] 1. Project setup: Next.js (TypeScript) app, lint/format, git repo on a feature branch, folder structure, `docs/SETUP.md`
+  - Next.js 16.5 (App Router, `src/` dir), React 19, Tailwind CSS 4, ESLint; npm. Branch `chore/project-setup`.
+  - Added `npm run typecheck` (runs `next typegen` first, since layout types are generated).
+  - No Prettier yet: adding it needs a new dependency — decide before milestone 3.
+- [ ] 2. Design direction: side-by-side previews of 2–3 styles to choose from; record the choice in `docs/DESIGN.md` (colors, fonts, spacing tokens)
+- [ ] 3. Layout and Home: header/nav, footer, hero section, light/dark mode
+- [ ] 4. Apps showcase: app data in one file, project cards (screenshot, description, tech, links), detail view per app
+- [ ] 5. About me: bio, photo, skills
+- [ ] 6. Resume / CV: experience section and downloadable PDF
+- [ ] 7. Contact: email and social links (contact form only if wanted later)
+- [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
+- [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
