@@ -28,7 +28,13 @@
   - Home shows header, hero and footer. Nav and hero buttons point to `#apps`, `#about`, `#resume`; those sections arrive in milestones 4 to 6 (`#contact` is the footer).
   - Fixes over the mock-up: terminal full width with reduced motion on desktop; zoom start re-measured after web fonts load.
   - Open: phone nav (hidden, as in the mock-up); no test runner yet (planned for milestone 8).
-- [ ] 4. Apps showcase: app data in one file, project cards (screenshot, description, tech, links), detail view per app
+- [x] 4. Apps showcase: app data in one file, project cards (screenshot, description, tech, links), detail view per app
+  - Tech per app taken from each app's own repo (package.json, README, CLAUDE.md); TheSight's live app is the `theSight2.0` folder.
+  - Previews A (list + hover screen), B (cards), C (alternating rows) plus a detail page; **user chose C**. Recorded in `docs/DESIGN.md`; comparison previews deleted.
+  - New screenshots from the user for TheNexus, TheVault (sign-in page) and TheSight. The personal email in the TheNexus screenshot was covered before publishing.
+  - Screenshots moved to `src/assets/apps/` and imported (cache-safe URLs); image quality 90; terminal `sizes` fixed and `will-change` removed from the zooming card, which had made the terminal blurry.
+  - Detail pages at `/apps/<slug>`. Unknown slugs show the not-found page with `noindex` but HTTP 200 (documented Cache Components behaviour; a real 404 would need a Proxy check, not worth it for four static pages).
+  - Nav links now point to `/#section`, so they work from app pages too.
 - [ ] 5. About me: bio, photo, skills
 - [ ] 6. Resume / CV: experience section and downloadable PDF
 - [ ] 7. Contact: email and social links (contact form only if wanted later)

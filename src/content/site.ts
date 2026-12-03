@@ -9,12 +9,12 @@ export const person = {
   email: "hello@example.com",
 };
 
-// Section anchors on the home page; the sections arrive in milestones 4 to 7.
+// Section anchors on the home page (from the root, so they also work on app pages); About and Resume arrive in milestones 5 and 6.
 export const navLinks = [
-  { label: "Apps", href: "#apps" },
-  { label: "About", href: "#about" },
-  { label: "Resume", href: "#resume" },
-  { label: "Contact", href: "#contact" },
+  { label: "Apps", href: "/#apps" },
+  { label: "About", href: "/#about" },
+  { label: "Resume", href: "/#resume" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const heroActions = {
@@ -24,4 +24,16 @@ export const heroActions = {
 
 export const footer = {
   cta: "Let's build something",
+};
+
+export const liveApps = {
+  heading: "Live now",
+  note: "04 apps · built with Claude Code",
+};
+
+export const appDetail = {
+  back: "All apps",
+  whatItDoes: "What it does",
+  builtWith: "Built with",
+  nextApp: "Next app",
 };
