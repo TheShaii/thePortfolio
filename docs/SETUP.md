@@ -51,7 +51,7 @@ The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web
 
 - `src/app/` — pages and layouts (Next.js App Router); `globals.css` holds the design tokens and shared animations
 - `src/app/previews/q/` — the approved design mock-up at `/previews/q`, kept as a reference until the project is finished
-- `src/components/` — site components (header, footer, grid background); `src/components/home/` — home page sections; `src/components/apps/` — parts shared by the apps section and app pages
+- `src/components/` — site components (header, footer, social icons, grid background); `src/components/home/` — home page sections; `src/components/apps/` — parts shared by the apps section and app pages
 - `src/content/` — all site copy and the apps list (with each app's tech)
 - `src/assets/apps/` — app screenshots, imported by `src/content/apps.ts`
 - `src/hooks/` — shared React hooks

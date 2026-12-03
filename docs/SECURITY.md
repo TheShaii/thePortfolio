@@ -22,6 +22,7 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 - **No ignore rule for CVs any more:** a CV PDF dropped anywhere in the project would show up in `git status`. Stage files by name, never `git add -A`, and check every staged PDF.
 - **App screenshots** can show the signed-in owner's email. It appeared in both TheNexus screenshots supplied (milestones 4 and 5) and was covered with matching background before commit. Rule: inspect every new screenshot before it goes into `src/assets/apps/`.
 - **Name and email on the site** are the owner's real ones (milestone 6, by the user's choice), matching the public CV. The approved mock-up at `/previews/q` keeps its placeholders.
+- **Social links** (milestone 7): public GitHub and LinkedIn profile URLs in the footer, by the user's choice; not on the CV. They open in a new tab with `rel="noopener noreferrer"`, so the opened page gets no handle back to the site.
 
 ## Accepted risks
 

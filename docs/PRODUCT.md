@@ -32,7 +32,7 @@ Title: "Software engineer" / "Full-stack developer". Never "enterprise engineer"
 
 - Next.js (App Router, TypeScript) and Tailwind CSS, deployed to Vercel.
 - Must work well on phones and laptops and respect reduced-motion preferences. The site is dark only (decided in milestone 3).
-- Contact is email plus GitHub and LinkedIn links (user, for milestone 7); a contact form is undecided.
+- Contact is email plus GitHub and LinkedIn links (built in milestone 7; site only, not on the CV); a contact form is undecided.
 
 ## Brand Commitments
 
