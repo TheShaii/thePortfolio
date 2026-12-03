@@ -3,7 +3,24 @@
   - Next.js 16.5 (App Router, `src/` dir), React 19, Tailwind CSS 4, ESLint; npm. Branch `chore/project-setup`.
   - Added `npm run typecheck` (runs `next typegen` first, since layout types are generated).
   - No Prettier yet: adding it needs a new dependency — decide before milestone 3.
-- [ ] 2. Design direction: side-by-side previews of 2–3 styles to choose from; record the choice in `docs/DESIGN.md` (colors, fonts, spacing tokens)
+- [x] 2. Design direction: side-by-side previews of 2–3 styles to choose from; record the choice in `docs/DESIGN.md` (colors, fonts, spacing tokens)
+  - Round 1: six static styles; feedback "feels static". Round 2: five motion-first previews at `/previews` (Night Shift, Card Tunnel, Editorial Scroll, The Shelf, Prompt to Product) using real app screenshots.
+  - Added `gsap` 3.15.1 for scroll motion. `three` was added for the 3D previews and removed again once those were dropped.
+  - Product brief for the impeccable skill: `docs/PRODUCT.md`.
+  - Round 3: picked parts combined into one page (#5 prompt hero and "How I got here" timeline, #1 About line, #3 moving stack), built in three colour schemes at `/previews/6` (black/lime), `/7` (black/gold), `/8` (cream/rust). Copy from the 2026 CV; title is "Software engineer", never "enterprise engineer".
+  - CV PDFs are git-ignored (`*CV*.pdf`): they contain address and phone.
+  - Round 4 (following `AI_Projects/UI_DESIGN.md`): one comparison workspace at `/previews` with live, labelled options side by side (desktop/phone toggle, full-page links). A = #6 black/lime, B = #7 black/gold (originals), C = gold cinematic, D = lime split screen, E = graphite/orange (palette and IBM Plex dealt by Taste Skill). All other previews deleted.
+  - Round 5: kept A, B, D; deleted C and E. Added F (D's layout in B's black and gold), G (light "Desktop OS": draggable windows, dock) and H (light "Swiss index": strict grid, cursor-follow app screens; Taste Skill palette "cool grey, cobalt" + Manrope). Taste Skill gate ended GATE: OPEN on old Option E (deleted); the user approved closing it rather than removing the picked timeline and stack.
+  - Round 6: user rejected G and H (deleted). Added I (live console, black and gold), J (pinned app tour, black and lime) and K (dark editorial serif; Taste Skill palette "green-black and bone", second dealt because the first repeated A's lime; Fraunces). Workspace now A, B, D, F, I, J, K.
+  - Copy update (user): headline "Precise by day. Curious by night."; new tagline and About text written by the user; KaBiyahe removed from the site and PRODUCT.md; prompt animation sped up (about 4 s per app instead of 7).
+  - Headline changed to "Engineer by profession. Builder by passion."; prompt cycle about 5-6 s per app with a 1.2 s hold (was 2.2 s). Added L: Option B's colours with Option A's bold sans (Bricolage Grotesque).
+  - User kept only L; deleted A, B, D, F, I, J, K. Prompt timing back to about 4 s per app. Added three L tweaks with hero backgrounds: L1 gold halftone (M), L2 blueprint grid with cursor light (N), L3 dimmed wall of app screens (O). Parent CLAUDE.md now says to use the playwright-cli skill for browser checks.
+  - User kept L and the blueprint grid (N); deleted the halftone and app-wall tweaks. Added bolder L variations: L3 liquid-gold WebGL ground (P, no new package), L4 scroll zoom into the terminal (Q), L5 kinetic type rows that speed up and lean with scrolling (R).
+  - User kept only N (blueprint grid) and Q (zoom into the terminal); deleted L, P, R. Q restored to its earlier look (terminal peeking under the buttons, centred overlay as it zooms), now starting 24px below the buttons instead of overlapping them.
+  - **Chosen: Option Q (L4 · Zoom into the terminal) with the blueprint grid.** Recorded in `docs/DESIGN.md`. Stack rows now drift on their own at 90 px/s; headline left-aligned on phones.
+  - Decision (user): instead of deleting all preview files (UI_DESIGN.md rule), the chosen preview is kept as a self-contained working mock-up at `src/app/previews/q/` (route `/previews/q`, noindex) to use as the reference during the build. All other previews, the comparison page and unused parts were deleted.
+  - Follow-up: comparing hero grid styles at `/previews/grids` (current blueprint, dots, graph paper, crosshair marks, diagonal). The pick goes into the mock-up, then `/previews/grids` is deleted.
+  - **Grid chosen: graph paper (C)**, behind the hero and from About through Live now; timeline, tech stack band and footer plain. Applied to the mock-up; `/previews/grids` deleted.
 - [ ] 3. Layout and Home: header/nav, footer, hero section, light/dark mode
 - [ ] 4. Apps showcase: app data in one file, project cards (screenshot, description, tech, links), detail view per app
 - [ ] 5. About me: bio, photo, skills
