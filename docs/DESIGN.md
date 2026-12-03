@@ -23,7 +23,7 @@ The chosen preview is kept as a working mock-up at `/previews/q` (`src/app/previ
 | `_parts/Timeline.tsx` | Horizontal "How I got here" timeline |
 | `_parts/StackMarquee.tsx` | Drifting tech stack rows |
 
-App screenshots are in `public/apps/` (shared with the real site).
+App screenshots are in `src/assets/apps/` (shared with the real site), imported rather than served from `public/` so a changed screenshot gets a new URL instead of a cached old one.
 
 The real site builds from these parts in `src/components/` (see `docs/SETUP.md`); the mock-up itself is left unchanged.
 
@@ -89,6 +89,9 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 ## Decisions
 
 - Dark only: no light theme (milestone 3, 2026-12-04).
+- Apps showcase (milestone 4, 2026-12-04): **option C, alternating rows**, chosen from three previews (A list with hover screen, B cards, C alternating rows). One wide row per app: screenshot (7 of 12 columns, its own aspect ratio, never cropped) and text (5 columns) swapping sides; mono index and kind, name, gold tagline, summary, tech tags, "Open <app>" (live site, new tab) and "How it works" (detail page). Graph-paper grid fades in behind the section.
+- Each app has a detail page at `/apps/<slug>`: title and tagline, Open button, full screenshot, "What it does", "Built with", and a "Next app" link.
+- Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points
 
