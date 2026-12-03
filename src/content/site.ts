@@ -1,15 +1,15 @@
-// Site-wide copy. Name and email are placeholders until the real ones are provided.
+// Site-wide copy.
 
 export const person = {
-  name: "Your Name",
+  name: "Shaira Andrea Santos",
   role: "Software engineer and full-stack developer",
   headline: ["Engineer by profession.", "Builder by passion."],
   tagline:
     "Software engineer with a passion for building practical applications, solving problems, and turning ideas into working products.",
-  email: "hello@example.com",
+  email: "shairaandreasantos@gmail.com",
 };
 
-// Section anchors on the home page (from the root, so they also work on app pages); Resume arrives in milestone 6.
+// Section anchors on the home page (from the root, so they also work on app pages).
 export const navLinks = [
   { label: "Apps", href: "/#apps" },
   { label: "About", href: "/#about" },
@@ -17,9 +17,12 @@ export const navLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
+// The CV PDF in public/, made from the CV page (see docs/SETUP.md, "Update the CV").
+export const cvFile = { href: "/ShairaAndreaSantos_CV.pdf", downloadName: "ShairaAndreaSantos_CV.pdf" };
+
 export const heroActions = {
   primary: { label: "See all four apps", href: "#apps" },
-  secondary: { label: "Download CV", href: "#resume" },
+  secondary: { label: "Download CV" },
 };
 
 export const footer = {
@@ -68,5 +71,19 @@ export const skills = {
     "Data warehousing",
     "Qlik Cloud",
     "Power BI",
+  ],
+};
+
+export const resume = {
+  heading: "How I got here",
+  download: "Download CV",
+  // From the CV. The last entry is shown in gold.
+  timeline: [
+    { year: "2019", title: "BA Information Technology", place: "CAP College Foundation" },
+    { year: "2021", title: "Software Engineer", place: "Accenture" },
+    { year: "2022", title: "Application Developer", place: "Accenture" },
+    { year: "2023", title: "Software Engineer", place: "Indra Philippines" },
+    { year: "2025", title: "Diploma in Computer Science", place: "UP Open University" },
+    { year: "2026", title: "Four live apps, built with Claude Code", place: "TheNexus" },
   ],
 };

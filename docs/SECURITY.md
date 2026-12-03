@@ -17,9 +17,10 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 
 ## Personal data
 
-- **CV PDF** (`ShairaAndreaSantos_CV_2026.pdf`, project root) contains the home address and phone. It is git-ignored (`*CV*.pdf`) and must never be committed or published. Milestone 6 needs a separate copy without them.
+- **Old CV** (`ShairaAndreaSantos_CV_2026.pdf`, project root) contains the home address and phone. It was deleted by the user in milestone 6, when the `*CV*.pdf` ignore rule was removed at the user's request. Never commit a CV that has the address or phone.
+- **Public CV** (`public/ShairaAndreaSantos_CV.pdf`) shows the name, "Quezon City, Philippines" and the Gmail address, by the user's choice; no street address or phone. Its extracted text was checked before commit. Regenerate it only from `src/app/previews/cv/` (see `docs/SETUP.md`).
 - **App screenshots** can show the signed-in owner's email. It appeared in both TheNexus screenshots supplied (milestones 4 and 5) and was covered with matching background before commit. Rule: inspect every new screenshot before it goes into `src/assets/apps/`.
-- **Name and email on the site** are still placeholders (`src/content/site.ts`).
+- **Name and email on the site** are the owner's real ones (milestone 6, by the user's choice), matching the public CV. The approved mock-up at `/previews/q` keeps its placeholders.
 
 ## Accepted risks
 
@@ -35,3 +36,4 @@ The site is static: no backend, forms, auth, cookies or user input, so injection
 | 3. Layout and Home | 0 vulnerabilities | clean | |
 | 4. Apps showcase | 0 vulnerabilities | clean | Owner's email covered in TheNexus screenshot |
 | 5. About me | 0 vulnerabilities | clean | Owner's email covered in new TheNexus screenshot |
+| 6. Resume / CV | 0 vulnerabilities | clean (only hit: the owner's email in the CV, intentional) | CV PDF text checked: no address or phone |

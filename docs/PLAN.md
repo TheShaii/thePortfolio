@@ -40,7 +40,13 @@
   - Built from the mock-up: `home/About` (heading + the user's two paragraphs) and `home/SkillsBand` (skills from the CV, drifting at 90 px/s; still with reduced motion; plain list for screen readers). Copy in `src/content/site.ts`.
   - Home order now: hero, About, skills, Live now, footer. "How I got here" (timeline) moves to milestone 6 with the experience section.
   - Fix: section links from other pages (e.g. /#about from an app page) landed too high because the hero's pin adds scroll space after the browser jumps; the hero now re-applies the hash after setting up.
-- [ ] 6. Resume / CV: experience section ("How I got here" timeline from the mock-up) and downloadable PDF
+- [x] 6. Resume / CV: experience section ("How I got here" timeline from the mock-up) and downloadable PDF
+  - New CV designed from previews (A Classic, B Signature, C Sidebar); **user chose A**. B and C deleted. Source: `src/app/previews/cv/` (route `/previews/cv/a`, noindex); PDF: `public/ShairaAndreaSantos_CV.pdf`, downloaded as `ShairaAndreaSantos_CV.pdf`.
+  - Content from the 2026 CV without street address and phone; adds "Quezon City, Philippines"; email kept (user's choice). User edits: title "Software Engineer · Full-Stack Developer"; TheNexus link removed from the top; Udemy sentence removed from the summary; "enterprise" removed from experience.
+  - Made ATS-friendly: one column, real text, standard headings, " | " separators, no ligatures, no wide letter-spacing, PDF title "Shaira Andrea Santos - CV"; checked by reading the PDF's extracted text. Two A4 pages.
+  - "How I got here" timeline built from the mock-up as `#resume`, after the hero; sideways pinned scroll, grid with reduced motion; "Download CV" there and in the hero; Resume nav link works.
+  - Site now shows the real name and email (user's choice), matching the CV.
+  - `*CV*.pdf` removed from `.gitignore` (user's choice); the old CV with address and phone was deleted by the user. `/.playwright-cli/` snapshots ignored.
 - [ ] 7. Contact: email and social links (contact form only if wanted later)
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
