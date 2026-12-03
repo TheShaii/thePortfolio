@@ -68,7 +68,7 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 3. How I got here: horizontal timeline cards (the last one gold).
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
 5. Tech stack: two rows of the stack in the display font, the second in gold.
-6. Live now: the four apps as a list with links, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order).
+6. Live now: the four apps, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order). Built as alternating rows (milestone 4).
 7. Footer.
 
 Copy lives in one content file; name and email are still placeholders.
@@ -91,6 +91,8 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Dark only: no light theme (milestone 3, 2026-12-04).
 - Apps showcase (milestone 4, 2026-12-04): **option C, alternating rows**, chosen from three previews (A list with hover screen, B cards, C alternating rows). One wide row per app: screenshot (7 of 12 columns, its own aspect ratio, never cropped) and text (5 columns) swapping sides; mono index and kind, name, gold tagline, summary, tech tags, "Open <app>" (live site, new tab) and "How it works" (detail page). Graph-paper grid fades in behind the section.
 - Each app has a detail page at `/apps/<slug>`: title and tagline, Open button, full screenshot, "What it does", "Built with", and a "Next app" link.
+- About (milestone 5, 2026-12-04): text only, **no photo** (user's choice). Built as in the mock-up; the skills band (two drifting rows at 90 px/s, still with reduced motion) follows it. Screen readers get the skills as a plain list; the moving rows are hidden from them. One graph-paper ground fades in at About and runs behind About, skills and Live now.
+- Hero terminal screen area is 2:1 (was 16:10 in the mock-up) so the full-width app screenshots aren't trimmed at the sides; TheHunt's older 16:10 screenshot loses a little at the bottom.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points

@@ -35,8 +35,12 @@
   - Screenshots moved to `src/assets/apps/` and imported (cache-safe URLs); image quality 90; terminal `sizes` fixed and `will-change` removed from the zooming card, which had made the terminal blurry.
   - Detail pages at `/apps/<slug>`. Unknown slugs show the not-found page with `noindex` but HTTP 200 (documented Cache Components behaviour; a real 404 would need a Proxy check, not worth it for four static pages).
   - Nav links now point to `/#section`, so they work from app pages too.
-- [ ] 5. About me: bio, photo, skills
-- [ ] 6. Resume / CV: experience section and downloadable PDF
+- [x] 5. About me: bio, skills (no photo)
+  - Decision (user): no photo; the About section stays text-only, as in the mock-up.
+  - Built from the mock-up: `home/About` (heading + the user's two paragraphs) and `home/SkillsBand` (skills from the CV, drifting at 90 px/s; still with reduced motion; plain list for screen readers). Copy in `src/content/site.ts`.
+  - Home order now: hero, About, skills, Live now, footer. "How I got here" (timeline) moves to milestone 6 with the experience section.
+  - Fix: section links from other pages (e.g. /#about from an app page) landed too high because the hero's pin adds scroll space after the browser jumps; the hero now re-applies the hash after setting up.
+- [ ] 6. Resume / CV: experience section ("How I got here" timeline from the mock-up) and downloadable PDF
 - [ ] 7. Contact: email and social links (contact form only if wanted later)
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
