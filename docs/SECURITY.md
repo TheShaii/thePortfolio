@@ -14,3 +14,24 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 - Socket, low: the bundled `scripts/modern-screenshot.umd.js` can fetch remote resources and load web workers. This is capability breadth, not malware; no malicious indicators reported.
 - Snyk W011, medium (score 0.10): indirect prompt-injection exposure when the skill inspects outside web pages. Mitigation: use it only on this project's own pages.
 - Snyk W013, medium (score 0.10): its `pin`, `hooks`, `doctor` and `foundations` commands can change agent configuration. Mitigation: don't run those commands without reviewing what they change.
+
+## Personal data
+
+- **CV PDF** (`ShairaAndreaSantos_CV_2026.pdf`, project root) contains the home address and phone. It is git-ignored (`*CV*.pdf`) and must never be committed or published. Milestone 6 needs a separate copy without them.
+- **App screenshots** can show the signed-in owner's email. It appeared in both TheNexus screenshots supplied (milestones 4 and 5) and was covered with matching background before commit. Rule: inspect every new screenshot before it goes into `src/assets/apps/`.
+- **Name and email on the site** are still placeholders (`src/content/site.ts`).
+
+## Accepted risks
+
+- **Unknown app pages return HTTP 200** (`/apps/<unknown>`): with Cache Components the shell is sent before the slug check, so the not-found page streams with `<meta name="robots" content="noindex">` instead of a 404 status. Low risk (no data exposed; not indexed). A real 404 would need a Proxy check. Accepted in milestone 4.
+
+## Milestone checks
+
+The site is static: no backend, forms, auth, cookies or user input, so injection, access control and session checks don't apply yet. External links to the apps use `target="_blank"` with `rel="noopener noreferrer"`.
+
+| Milestone | `npm audit` | Secret scan (keys, tokens, passwords, personal email, phone patterns in `src`, `docs`) | Notes |
+|---|---|---|---|
+| 2. Design direction | 0 vulnerabilities | clean | GSAP 3.15.1 added |
+| 3. Layout and Home | 0 vulnerabilities | clean | |
+| 4. Apps showcase | 0 vulnerabilities | clean | Owner's email covered in TheNexus screenshot |
+| 5. About me | 0 vulnerabilities | clean | Owner's email covered in new TheNexus screenshot |

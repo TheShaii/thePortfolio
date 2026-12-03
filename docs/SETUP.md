@@ -1,6 +1,6 @@
 # Setup
 
-Requires Node.js 20+ (developed on Node 24) and npm.
+Requires Node.js 22+ (developed on Node 24) and npm. Next.js itself accepts 20.9+, but Vercel no longer deploys on Node 20.
 
 ## Install
 

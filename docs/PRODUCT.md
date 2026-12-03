@@ -25,25 +25,26 @@ Title: "Software engineer" / "Full-stack developer". Never "enterprise engineer"
 
 ## Operating Context
 
-- The apps showcased: **TheSight** (Excel to interactive dashboard, offline), **TheHunt** (job search workspace), **TheVault** (expense tracker with receipt OCR), and **TheNexus** (single sign-on for those apps, plus a page listing every live app).
+- The apps showcased, in this order: **TheNexus** (single sign-on for the other apps, plus a page listing every live app), **TheHunt** (job search workspace), **TheVault** (expense tracker with receipt OCR), and **TheSight** (Excel to interactive dashboard, offline).
 - Sections: Apps, About, Resume/CV, Contact.
 
 ## Capabilities and Constraints
 
 - Next.js (App Router, TypeScript) and Tailwind CSS, deployed to Vercel.
-- Must work well on phones and laptops, in light and dark settings, and respect reduced-motion preferences.
+- Must work well on phones and laptops and respect reduced-motion preferences. The site is dark only (decided in milestone 3).
 - Contact is email and social links; a contact form is undecided.
 
 ## Brand Commitments
 
 - App names are written as TheSight, TheHunt, TheVault, TheNexus.
-- No fixed visual style; the look is chosen from previews (black and gold is allowed).
+- The look was chosen from previews: black and gold with a bold sans and a graph-paper grid (see `docs/DESIGN.md`).
 
 ## Evidence on Hand
 
 - CV: `ShairaAndreaSantos_CV_2026.pdf` in the project root, git-ignored (contains home address and phone, which must never appear on the site). The site needs a separate copy without them.
-- App screenshots and live URLs: available from the owner (e.g. https://thesightapp.vercel.app).
-- No portrait photo yet. No testimonials, client logos or metrics beyond the CV; none may be invented.
+- App screenshots: supplied by the owner, kept in `src/assets/apps/`. Check every new one for personal data (the owner's email shows in signed-in screens) before it is committed.
+- Live URLs: in `src/content/apps.ts`.
+- No portrait photo, by choice (milestone 5). No testimonials, client logos or metrics beyond the CV; none may be invented.
 
 ## Product Principles
 
