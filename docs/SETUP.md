@@ -23,6 +23,14 @@ npm run build   # production build
 npm start       # serve the production build
 ```
 
+Before each milestone is ticked, also run:
+
+- `.agents/skills/impeccable/scripts/impeccable detect --json <changed files>` (design check, expect `[]`)
+- `npm audit` (expect 0 vulnerabilities) and a secret scan of `src`, `docs` and `public`
+- A smoke test with the `playwright-cli` skill on the production build at 1440, 1024 and 390px wide (no sideways scroll, no console errors), including reduced motion
+
+Screenshots and test PDFs go in `.shots/`; it and `.playwright-cli/` are git-ignored.
+
 ## Update the CV
 
 The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web page, so edit the page, not the PDF:
@@ -47,7 +55,8 @@ The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web
 - `src/content/` — all site copy and the apps list (with each app's tech)
 - `src/assets/apps/` — app screenshots, imported by `src/content/apps.ts`
 - `src/hooks/` — shared React hooks
-- `public/` — static files served as-is (CV PDF later)
+- `src/app/previews/cv/` — the CV source page at `/previews/cv/a`, used to generate the CV PDF (see "Update the CV")
+- `public/` — static files served as-is: `ShairaAndreaSantos_CV.pdf`
 - `docs/` — plan and project docs
 
 Styling uses Tailwind CSS. Colours and fonts come from tokens in `globals.css` (e.g. `bg-panel`, `text-muted`, `border-line`, `text-accent`, `font-display`); see `docs/DESIGN.md`.

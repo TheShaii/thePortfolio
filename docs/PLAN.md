@@ -8,7 +8,7 @@
   - Added `gsap` 3.15.1 for scroll motion. `three` was added for the 3D previews and removed again once those were dropped.
   - Product brief for the impeccable skill: `docs/PRODUCT.md`.
   - Round 3: picked parts combined into one page (#5 prompt hero and "How I got here" timeline, #1 About line, #3 moving stack), built in three colour schemes at `/previews/6` (black/lime), `/7` (black/gold), `/8` (cream/rust). Copy from the 2026 CV; title is "Software engineer", never "enterprise engineer".
-  - CV PDFs are git-ignored (`*CV*.pdf`): they contain address and phone.
+  - CV PDFs are git-ignored (`*CV*.pdf`): they contain address and phone. (Rule removed in milestone 6, see there.)
   - Round 4 (following `AI_Projects/UI_DESIGN.md`): one comparison workspace at `/previews` with live, labelled options side by side (desktop/phone toggle, full-page links). A = #6 black/lime, B = #7 black/gold (originals), C = gold cinematic, D = lime split screen, E = graphite/orange (palette and IBM Plex dealt by Taste Skill). All other previews deleted.
   - Round 5: kept A, B, D; deleted C and E. Added F (D's layout in B's black and gold), G (light "Desktop OS": draggable windows, dock) and H (light "Swiss index": strict grid, cursor-follow app screens; Taste Skill palette "cool grey, cobalt" + Manrope). Taste Skill gate ended GATE: OPEN on old Option E (deleted); the user approved closing it rather than removing the picked timeline and stack.
   - Round 6: user rejected G and H (deleted). Added I (live console, black and gold), J (pinned app tour, black and lime) and K (dark editorial serif; Taste Skill palette "green-black and bone", second dealt because the first repeated A's lime; Fraunces). Workspace now A, B, D, F, I, J, K.
@@ -24,7 +24,7 @@
 - [x] 3. Layout and Home: header/nav, footer, hero section, light/dark mode
   - Decision: dark only, no light theme (user said "go ahead" without picking; dark-only was the suggested default).
   - Design tokens and fonts (Bricolage Grotesque, Inter, JetBrains Mono) moved into `globals.css` and the root layout; starter page and SVGs removed.
-  - Built from the mock-up: `SiteHeader`, `SiteFooter`, `GridBackground` (graph paper), `home/ZoomHero`, `home/PromptTerminal`; copy in `src/content/`. App screenshots moved to `public/apps/`.
+  - Built from the mock-up: `SiteHeader`, `SiteFooter`, `GridBackground` (graph paper), `home/ZoomHero`, `home/PromptTerminal`; copy in `src/content/`. App screenshots moved to `public/apps/` (later to `src/assets/apps/`, milestone 4).
   - Home shows header, hero and footer. Nav and hero buttons point to `#apps`, `#about`, `#resume`; those sections arrive in milestones 4 to 6 (`#contact` is the footer).
   - Fixes over the mock-up: terminal full width with reduced motion on desktop; zoom start re-measured after web fonts load.
   - Open: phone nav (hidden, as in the mock-up); no test runner yet (planned for milestone 8).
@@ -45,8 +45,20 @@
   - Content from the 2026 CV without street address and phone; adds "Quezon City, Philippines"; email kept (user's choice). User edits: title "Software Engineer · Full-Stack Developer"; TheNexus link removed from the top; Udemy sentence removed from the summary; "enterprise" removed from experience.
   - Made ATS-friendly: one column, real text, standard headings, " | " separators, no ligatures, no wide letter-spacing, PDF title "Shaira Andrea Santos - CV"; checked by reading the PDF's extracted text. Two A4 pages.
   - "How I got here" timeline built from the mock-up as `#resume`, after the hero; sideways pinned scroll, grid with reduced motion; "Download CV" there and in the hero; Resume nav link works.
+  - Timeline entries, from the CV: 2019 BA Information Technology (CAP College Foundation), 2021 Software Engineer (Accenture), 2022 Application Developer (Accenture), 2023 Software Engineer (Indra Philippines), 2025 Diploma in Computer Science (UP Open University), 2026 four live apps built with Claude Code (TheNexus, gold card). Copy in `src/content/site.ts` (`resume`).
+  - Download file name (user): `ShairaAndreaSantos_CV.pdf`.
+  - Checks: lint, typecheck, build, impeccable detect (no findings), `npm audit` (0), secret scan, CV text read back, playwright-cli at 1440/1024/390 (no overflow, no console errors, reduced motion). Merged as PR #8.
   - Site now shows the real name and email (user's choice), matching the CV.
   - `*CV*.pdf` removed from `.gitignore` (user's choice); the old CV with address and phone was deleted by the user. `/.playwright-cli/` snapshots ignored.
 - [ ] 7. Contact: email and social links (contact form only if wanted later)
+  - Decided (user): add links to GitHub and LinkedIn. LinkedIn: `https://www.linkedin.com/in/shaira-andrea-santos-60245b18a/` (given 2026-12-04). GitHub: `https://github.com/TheShaii` (confirmed 2026-12-04). Links go on the site only, not on the CV (user's choice).
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
+
+## Open items
+
+- Phone nav: hidden on phones, as in the mock-up; needs side-by-side previews and a decision before release (milestone 9).
+- Prettier: deferred in milestone 1 ("decide before milestone 3") and never decided; ESLint only so far. Adding it needs a new dependency.
+- No test runner yet; planned for milestone 8.
+- Optional: a new 2:1 TheHunt screenshot (the current one is 16:10 and loses a little at the bottom of the terminal).
+- Mock-up `/previews/q` and CV source `/previews/cv` stay until the project ends (the CV source is needed to regenerate the PDF); decide before release whether to keep them public (both are `noindex`).
