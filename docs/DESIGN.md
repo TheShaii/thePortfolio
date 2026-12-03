@@ -97,5 +97,5 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 ## Open points
 
-- The header nav is hidden on phones, as in the mock-up. A phone menu needs a design decision (previews) before the sections it links to exist.
+- The header nav is hidden on phones, as in the mock-up. Apps and About now exist, so a phone menu needs a design decision (side-by-side previews) before release.
 - Replace the placeholder name and email.
