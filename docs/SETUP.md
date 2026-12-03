@@ -25,8 +25,12 @@ npm start       # serve the production build
 
 ## Project layout
 
-- `src/app/` — pages and layouts (Next.js App Router)
-- `public/` — static files (images, CV PDF)
+- `src/app/` — pages and layouts (Next.js App Router); `globals.css` holds the design tokens and shared animations
+- `src/app/previews/q/` — the approved design mock-up at `/previews/q`, kept as a reference until the project is finished
+- `src/components/` — site components (header, footer, grid background); `src/components/home/` — home page sections
+- `src/content/` — all site copy and the apps list
+- `src/hooks/` — shared React hooks
+- `public/` — static files (app screenshots in `public/apps/`, CV PDF later)
 - `docs/` — plan and project docs
 
-Styling uses Tailwind CSS (set up by `create-next-app`).
+Styling uses Tailwind CSS. Colours and fonts come from tokens in `globals.css` (e.g. `bg-panel`, `text-muted`, `border-line`, `text-accent`, `font-display`); see `docs/DESIGN.md`.

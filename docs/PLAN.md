@@ -21,7 +21,13 @@
   - Decision (user): instead of deleting all preview files (UI_DESIGN.md rule), the chosen preview is kept as a self-contained working mock-up at `src/app/previews/q/` (route `/previews/q`, noindex) to use as the reference during the build. All other previews, the comparison page and unused parts were deleted.
   - Follow-up: comparing hero grid styles at `/previews/grids` (current blueprint, dots, graph paper, crosshair marks, diagonal). The pick goes into the mock-up, then `/previews/grids` is deleted.
   - **Grid chosen: graph paper (C)**, behind the hero and from About through Live now; timeline, tech stack band and footer plain. Applied to the mock-up; `/previews/grids` deleted.
-- [ ] 3. Layout and Home: header/nav, footer, hero section, light/dark mode
+- [x] 3. Layout and Home: header/nav, footer, hero section, light/dark mode
+  - Decision: dark only, no light theme (user said "go ahead" without picking; dark-only was the suggested default).
+  - Design tokens and fonts (Bricolage Grotesque, Inter, JetBrains Mono) moved into `globals.css` and the root layout; starter page and SVGs removed.
+  - Built from the mock-up: `SiteHeader`, `SiteFooter`, `GridBackground` (graph paper), `home/ZoomHero`, `home/PromptTerminal`; copy in `src/content/`. App screenshots moved to `public/apps/`.
+  - Home shows header, hero and footer. Nav and hero buttons point to `#apps`, `#about`, `#resume`; those sections arrive in milestones 4 to 6 (`#contact` is the footer).
+  - Fixes over the mock-up: terminal full width with reduced motion on desktop; zoom start re-measured after web fonts load.
+  - Open: phone nav (hidden, as in the mock-up); no test runner yet (planned for milestone 8).
 - [ ] 4. Apps showcase: app data in one file, project cards (screenshot, description, tech, links), detail view per app
 - [ ] 5. About me: bio, photo, skills
 - [ ] 6. Resume / CV: experience section and downloadable PDF
