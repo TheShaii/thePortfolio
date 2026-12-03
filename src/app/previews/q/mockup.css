@@ -1,0 +1,56 @@
+/* Motion for the design mock-up (see docs/DESIGN.md). */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Masked line rise: each .p-line clips its child, which slides up into view. */
+.p-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.p-line > span {
+  display: block;
+  animation: p-rise 1100ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+@keyframes p-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+/* Blur-rise for supporting hero copy. */
+.p-blur-in {
+  animation: p-blur 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 350ms);
+}
+@keyframes p-blur {
+  from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+/* An app screen assembling: wipes down while it comes into focus. */
+@keyframes p-assemble {
+  from { clip-path: inset(0 0 100% 0); filter: blur(14px) saturate(0); transform: scale(1.04); }
+  60% { filter: blur(3px) saturate(0.6); }
+  to { clip-path: inset(0); filter: none; transform: none; }
+}
+
+.p-press {
+  transition: transform 150ms var(--ease-out-expo), background-color 200ms ease, color 200ms ease;
+}
+.p-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-line > span,
+  .p-blur-in {
+    animation: p-fade 400ms ease both;
+  }
+}
+@keyframes p-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

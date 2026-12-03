@@ -1,0 +1,90 @@
+# Design
+
+Chosen on 2026-12-04 from the side-by-side previews (milestone 2): **Option L4 · Zoom into the terminal**, with a graph-paper grid (picked on 2026-12-04 from a follow-up grid comparison).
+In short: Option B's black and gold, Option A's bold sans headlines, a full-screen headline that you scroll "through" into a live prompt terminal.
+
+## Working mock-up
+
+The chosen preview is kept as a working mock-up at `/previews/q` (`src/app/previews/q/`), with every piece it uses inside that folder. It is the reference for the real build: when something needs to change, check or try it there first. All other previews were deleted. The page is marked `noindex`.
+
+| File | What it is |
+|---|---|
+| `page.tsx` | The page: assembles the parts below |
+| `layout.tsx`, `mockup.css` | `noindex` metadata; entrance, press and easing styles |
+| `content.ts` | All copy: person, apps, stack, timeline, nav |
+| `fonts.ts` | Bricolage Grotesque, Inter, JetBrains Mono |
+| `useReducedMotion.ts` | Reduced-motion hook |
+| `_parts/goldSans.ts` | Colour tokens and font classes (the theme) |
+| `_parts/Combined.tsx` | Page layout: header, hero slot, About, stack, Live now, footer |
+| `_parts/ZoomHero.tsx` | Hero with the scroll zoom into the terminal |
+| `_parts/PromptHero.tsx` | The prompt terminal |
+| `_parts/GridBackground.tsx` | Grid background with the cursor light |
+| `_parts/graphPaper.ts` | The graph-paper pattern |
+| `_parts/Timeline.tsx` | Horizontal "How I got here" timeline |
+| `_parts/StackMarquee.tsx` | Drifting tech stack rows |
+
+App screenshots are in `public/previews/apps/`.
+
+## Colour tokens
+
+Dark only. Defined as CSS custom properties on the page root.
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#0b0a08` | Page background |
+| `--panel` | `#15130f` | Cards, terminal, timeline cards |
+| `--ink` | `#f2ece0` | Main text, headline line 1 |
+| `--muted` | `#a29a8a` | Body copy, nav, secondary text |
+| `--line` | `#2e2920` | Borders and dividers |
+| `--accent` | `#d4a93c` | Gold: headline line 2, primary button, highlights, grid light |
+| `--on-accent` | `#0b0a08` | Text on gold |
+
+The gold matches the user's live apps (TheSight, TheHunt, TheVault, TheNexus), which are all black and gold.
+
+## Type
+
+| Role | Font | Settings |
+|---|---|---|
+| Display (headings, stack rows, timeline years) | Bricolage Grotesque | weight 800, tracking −0.035em |
+| Body | Inter | 400; buttons 600 |
+| Terminal / code | JetBrains Mono | 400–500 |
+
+All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`, line-height 0.88, centred on desktop and left-aligned on phones.
+
+## Spacing and shape
+
+- Content width `max-w-7xl` (80rem) with a 24px (`px-6`) side gutter.
+- Sections: 112–128px vertical padding (`py-28` / `py-32`).
+- Radius: cards and terminal 16px (`rounded-2xl`); buttons and pills fully rounded.
+- Buttons: min height 48px, 24px side padding. Primary = gold fill; secondary = 1px `--line` border.
+- Gap from the hero buttons to the terminal: 24px.
+
+## Page structure
+
+1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; nav hidden on phones.
+2. Hero (ZoomHero): headline "Engineer by profession. / **Builder by passion.**", tagline, "See all four apps" and "Download CV" buttons, the prompt terminal below. Graph paper behind it.
+3. How I got here: horizontal timeline cards (the last one gold).
+4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
+5. Tech stack: two rows of the stack in the display font, the second in gold.
+6. Live now: the four apps as a list with links, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order).
+7. Footer.
+
+Copy lives in one content file; name and email are still placeholders.
+
+## Motion
+
+Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
+
+- **Entrances:** headline lines rise from a mask (1100ms, 110ms stagger); supporting copy blurs in (900ms).
+- **Hero zoom (desktop, 768px+):** the hero pins for 1.4 screens of scrolling (scrub 0.7). The headline scales to 3.2× while it blurs and fades; the terminal starts at scale 0.55, tilted 28° (rotateX), from its top edge 24px under the buttons, and rises to full size in the centre. On phones the hero is a plain stack with no pin.
+- **Prompt terminal:** types `build <prompt>` (14ms per letter), "building" for 0.6s, decodes the app name (0.5s), wipes the screenshot in, holds 2.2s, then moves to the next app. Pause/play button and app dots; it stops when off screen or the tab is hidden.
+- **Graph-paper grid:** fine lines every 16px (35% strength) with a stronger line every 64px, at 9% of `--ink`. Shown behind the hero (fading out towards the bottom) and from About through Live now (fading in at the top). How I got here, the tech stack band and the footer stay plain. On desktop a 260px gold light (60% `--accent`) follows the cursor and stays under it while scrolling.
+- **Timeline:** pinned and scrolled sideways, with a gold progress line.
+- **Tech stack:** both rows drift on their own in opposite directions at 90px per second, looping seamlessly (no scroll link).
+- **Hover/press:** buttons scale to 0.97 when pressed; links and cards change colour on hover.
+- **Reduced motion:** no pin or zoom, the stack rows and prompt stand still, entrances fade only.
+
+## Open points for milestone 3
+
+- The plan lists light/dark mode, but the chosen design is dark only. Decide whether a light theme is still wanted.
+- Replace the placeholder name and email.

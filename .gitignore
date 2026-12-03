@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CV files with personal contact details (address, phone); never commit
+*CV*.pdf
+
+# Taste Skill working files
+/.taste-skill/
