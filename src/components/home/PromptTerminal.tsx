@@ -122,7 +122,8 @@ export default function PromptTerminal() {
             src={app.image}
             alt={`${app.name} screen`}
             fill
-            sizes="(min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 944px) 896px, 100vw"
+            quality={90}
             className="animate-[assemble_1.2s_var(--ease-out-expo)_both] object-cover object-top motion-reduce:animate-none"
           />
         )}
