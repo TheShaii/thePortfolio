@@ -23,6 +23,22 @@ npm run build   # production build
 npm start       # serve the production build
 ```
 
+## Update the CV
+
+The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web page, so edit the page, not the PDF:
+
+1. Edit the content in `src/app/previews/cv/_cv/data.ts` (layout: `CvClassic.tsx`, print styles: `cv.css`).
+2. `npm run build && npm start`, then check it at http://localhost:3000/previews/cv/a (it must stay two A4 pages).
+3. Save the PDF with the `playwright-cli` skill, using an absolute path inside the project:
+
+   ```bash
+   playwright-cli open http://localhost:3000/previews/cv/a
+   playwright-cli pdf --filename=C:/AI_Projects/thePortfolio/public/ShairaAndreaSantos_CV.pdf
+   playwright-cli close
+   ```
+
+4. Read the PDF's text back (no street address or phone; sections in order) before committing.
+
 ## Project layout
 
 - `src/app/` — pages and layouts (Next.js App Router); `globals.css` holds the design tokens and shared animations

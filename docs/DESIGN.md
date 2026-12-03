@@ -65,13 +65,13 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 
 1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; nav hidden on phones.
 2. Hero (ZoomHero): headline "Engineer by profession. / **Builder by passion.**", tagline, "See all four apps" and "Download CV" buttons, the prompt terminal below. Graph paper behind it.
-3. How I got here: horizontal timeline cards (the last one gold).
+3. How I got here (`#resume`): heading with a "Download CV" button, horizontal timeline cards that slide sideways while pinned (the last one gold); a grid with reduced motion (milestone 6).
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
 5. Tech stack: two rows of the stack in the display font, the second in gold.
 6. Live now: the four apps, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order). Built as alternating rows (milestone 4).
 7. Footer.
 
-Copy lives in one content file; name and email are still placeholders.
+Copy lives in `src/content/`.
 
 ## Motion
 
@@ -93,9 +93,9 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Each app has a detail page at `/apps/<slug>`: title and tagline, Open button, full screenshot, "What it does", "Built with", and a "Next app" link.
 - About (milestone 5, 2026-12-04): text only, **no photo** (user's choice). Built as in the mock-up; the skills band (two drifting rows at 90 px/s, still with reduced motion) follows it. Screen readers get the skills as a plain list; the moving rows are hidden from them. One graph-paper ground fades in at About and runs behind About, skills and Live now.
 - Hero terminal screen area is 2:1 (was 16:10 in the mock-up) so the full-width app screenshots aren't trimmed at the sides; TheHunt's older 16:10 screenshot loses a little at the bottom.
+- CV (milestone 6): **design A, Classic**, chosen from three previews. White A4, one column, Inter, dark-gold (#8a6510) section labels (the site gold is too light on paper), " | " separators; built to be ATS-friendly. Source and print styles in `src/app/previews/cv/`.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points
 
 - The header nav is hidden on phones, as in the mock-up. Apps and About now exist, so a phone menu needs a design decision (side-by-side previews) before release.
-- Replace the placeholder name and email.

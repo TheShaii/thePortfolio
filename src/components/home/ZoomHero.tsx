@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GridBackground from "@/components/GridBackground";
-import { heroActions, person } from "@/content/site";
+import { cvFile, heroActions, person } from "@/content/site";
 import { prefersReducedMotion } from "@/hooks/useReducedMotion";
 import PromptTerminal from "./PromptTerminal";
 
@@ -64,7 +64,7 @@ export default function ZoomHero() {
           <a href={heroActions.primary.href} className="press inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-on-accent hover:bg-foreground">
             {heroActions.primary.label}
           </a>
-          <a href={heroActions.secondary.href} className="press inline-flex min-h-12 items-center rounded-full border border-line px-6 hover:border-foreground">
+          <a href={cvFile.href} download={cvFile.downloadName} className="press inline-flex min-h-12 items-center rounded-full border border-line px-6 hover:border-foreground">
             {heroActions.secondary.label}
           </a>
         </div>

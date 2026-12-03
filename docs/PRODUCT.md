@@ -41,7 +41,7 @@ Title: "Software engineer" / "Full-stack developer". Never "enterprise engineer"
 
 ## Evidence on Hand
 
-- CV: `ShairaAndreaSantos_CV_2026.pdf` in the project root, git-ignored (contains home address and phone, which must never appear on the site). The site needs a separate copy without them.
+- CV: the public CV is `public/ShairaAndreaSantos_CV.pdf` (name, Quezon City, email; no address or phone), generated from `src/app/previews/cv/`. The old CV with the address and phone was deleted (milestone 6) and must never be published.
 - App screenshots: supplied by the owner, kept in `src/assets/apps/`. Check every new one for personal data (the owner's email shows in signed-in screens) before it is committed.
 - Live URLs: in `src/content/apps.ts`.
 - No portrait photo, by choice (milestone 5). No testimonials, client logos or metrics beyond the CV; none may be invented.
