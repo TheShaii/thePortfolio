@@ -29,6 +29,12 @@ export const footer = {
   cta: "Let's build something",
 };
 
+// Profiles linked in the footer (site only; the CV keeps just the email).
+export const socials = [
+  { label: "GitHub", href: "https://github.com/TheShaii" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shaira-andrea-santos-60245b18a/" },
+];
+
 export const liveApps = {
   heading: "Live now",
   note: "04 apps · built with Claude Code",

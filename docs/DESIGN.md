@@ -69,7 +69,7 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
 5. Tech stack: two rows of the stack in the display font, the second in gold.
 6. Live now: the four apps, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order). Built as alternating rows (milestone 4).
-7. Footer (`#contact`): email link. GitHub and LinkedIn links come in milestone 7.
+7. Footer (`#contact`): "Let's build something" as the email link with the address under it; GitHub and LinkedIn as round icon buttons (56px, open in a new tab) on the right, under it on phones (milestone 7).
 
 Copy lives in `src/content/`.
 
@@ -96,6 +96,7 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - CV (milestone 6): **design A, Classic**, chosen from three previews. White A4, one column, Inter, dark-gold (#8a6510) section labels (the site gold is too light on paper), " | " separators; built to be ATS-friendly. Source and print styles in `src/app/previews/cv/`.
 - How I got here (milestone 6, 2026-12-04): built as in the mock-up and placed right after the hero; six cards from the CV (2019 to 2026), the last one ("Four live apps, built with Claude Code") gold. "Download CV" in its heading row and in the hero, both saving `ShairaAndreaSantos_CV.pdf`.
 - Real name and email shown on the site (milestone 6, user's choice), matching the CV.
+- Contact (milestone 7, 2026-12-04): **option C, round icon buttons**, chosen from three footer previews (A text links under the email, B three large links in a row, C icon buttons). GitHub and LinkedIn on the site only, not on the CV (user's choice). Profile URLs in `socials` in `src/content/site.ts`; icons (Simple Icons paths) in `src/components/SocialIcon.tsx`. Previews deleted.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points

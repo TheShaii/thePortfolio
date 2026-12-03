@@ -50,8 +50,11 @@
   - Checks: lint, typecheck, build, impeccable detect (no findings), `npm audit` (0), secret scan, CV text read back, playwright-cli at 1440/1024/390 (no overflow, no console errors, reduced motion). Merged as PR #8.
   - Site now shows the real name and email (user's choice), matching the CV.
   - `*CV*.pdf` removed from `.gitignore` (user's choice); the old CV with address and phone was deleted by the user. `/.playwright-cli/` snapshots ignored.
-- [ ] 7. Contact: email and social links (contact form only if wanted later)
+- [x] 7. Contact: email and social links (contact form only if wanted later)
   - Decided (user): add links to GitHub and LinkedIn. LinkedIn: `https://www.linkedin.com/in/shaira-andrea-santos-60245b18a/` (given 2026-12-04). GitHub: `https://github.com/TheShaii` (confirmed 2026-12-04). Links go on the site only, not on the CV (user's choice).
+  - **Footer chosen: C, round icon buttons** (from previews A text links, B three large links, C icon buttons; previews deleted). Built in `SiteFooter` with `SocialIcon`; links in `socials` (`src/content/site.ts`), opening in a new tab with `rel="noopener noreferrer"`.
+  - Checks: lint, typecheck, build, impeccable detect (no new findings; its existing advisory notes are on the hero and app rows), `npm audit` (0), secret scan, playwright-cli at 1440/1024/390 (no overflow, no console errors, link targets and 56px tap size checked).
+  - Contact form: not added; still only if wanted later.
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
 
