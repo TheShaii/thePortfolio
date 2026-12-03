@@ -69,7 +69,7 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
 5. Tech stack: two rows of the stack in the display font, the second in gold.
 6. Live now: the four apps, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order). Built as alternating rows (milestone 4).
-7. Footer.
+7. Footer (`#contact`): email link. GitHub and LinkedIn links come in milestone 7.
 
 Copy lives in `src/content/`.
 
@@ -81,7 +81,7 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Hero zoom (desktop, 768px+):** the hero pins for 1.4 screens of scrolling (scrub 0.7). The headline scales to 3.2× while it blurs and fades; the terminal starts at scale 0.55, tilted 28° (rotateX), from its top edge 24px under the buttons, and rises to full size in the centre. On phones the hero is a plain stack with no pin.
 - **Prompt terminal:** types `build <prompt>` (14ms per letter), "building" for 0.6s, decodes the app name (0.5s), wipes the screenshot in, holds 2.2s, then moves to the next app. Pause/play button and app dots; it stops when off screen or the tab is hidden.
 - **Graph-paper grid:** fine lines every 16px (35% strength) with a stronger line every 64px, at 9% of `--ink`. Shown behind the hero (fading out towards the bottom) and from About through Live now (fading in at the top). How I got here, the tech stack band and the footer stay plain. On desktop a 260px gold light (60% `--accent`) follows the cursor and stays under it while scrolling.
-- **Timeline:** pinned and scrolled sideways, with a gold progress line.
+- **Timeline:** pinned and scrolled sideways (scrub 0.8) for as far as the cards are wide, with a gold progress line filling in. With reduced motion: no pin, the cards sit in a 1, 2 or 3 column grid.
 - **Tech stack:** both rows drift on their own in opposite directions at 90px per second, looping seamlessly (no scroll link).
 - **Hover/press:** buttons scale to 0.97 when pressed; links and cards change colour on hover.
 - **Reduced motion:** no pin or zoom, the stack rows and prompt stand still, entrances fade only.
@@ -94,8 +94,11 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - About (milestone 5, 2026-12-04): text only, **no photo** (user's choice). Built as in the mock-up; the skills band (two drifting rows at 90 px/s, still with reduced motion) follows it. Screen readers get the skills as a plain list; the moving rows are hidden from them. One graph-paper ground fades in at About and runs behind About, skills and Live now.
 - Hero terminal screen area is 2:1 (was 16:10 in the mock-up) so the full-width app screenshots aren't trimmed at the sides; TheHunt's older 16:10 screenshot loses a little at the bottom.
 - CV (milestone 6): **design A, Classic**, chosen from three previews. White A4, one column, Inter, dark-gold (#8a6510) section labels (the site gold is too light on paper), " | " separators; built to be ATS-friendly. Source and print styles in `src/app/previews/cv/`.
+- How I got here (milestone 6, 2026-12-04): built as in the mock-up and placed right after the hero; six cards from the CV (2019 to 2026), the last one ("Four live apps, built with Claude Code") gold. "Download CV" in its heading row and in the hero, both saving `ShairaAndreaSantos_CV.pdf`.
+- Real name and email shown on the site (milestone 6, user's choice), matching the CV.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points
 
 - The header nav is hidden on phones, as in the mock-up. Apps and About now exist, so a phone menu needs a design decision (side-by-side previews) before release.
+- Optional: a 2:1 TheHunt screenshot, so it fills the terminal like the other three.
