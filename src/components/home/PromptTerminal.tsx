@@ -107,7 +107,7 @@ export default function PromptTerminal() {
         </button>
       </div>
 
-      <div className="relative aspect-[16/10] bg-background">
+      <div className="relative aspect-[2/1] bg-background">
         {phase === "typing" ? (
           <div className="absolute inset-0 grid place-items-center" aria-hidden>
             <div className="grid w-1/2 gap-3 opacity-30">

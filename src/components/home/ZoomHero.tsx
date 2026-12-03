@@ -37,7 +37,11 @@ export default function ZoomHero() {
         .fromTo(card, { y: startY, scale: START_SCALE, rotateX: 28, transformOrigin: "50% 0%" }, { y: 0, scale: 1, rotateX: 0, ease: "power2.out" }, 0.15);
     }, section);
     // Web fonts change the headline's height; re-measure the start position once they have loaded.
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    // Pinning adds scroll space above every section, so a link like /#about that arrived before it needs re-applying.
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    });
     return () => mm.revert();
   }, []);
 

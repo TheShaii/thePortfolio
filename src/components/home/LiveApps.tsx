@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { AppLinks, TechList } from "@/components/apps/AppParts";
-import GridBackground from "@/components/GridBackground";
 import { apps } from "@/content/apps";
 import { liveApps } from "@/content/site";
 
 // "Live now": one wide row per app, the screen and the story swapping sides.
 export default function LiveApps() {
   return (
-    <section id="apps" className="relative isolate scroll-mt-6">
-      <GridBackground fade="in" />
+    <section id="apps" className="scroll-mt-6">
       <div className="mx-auto max-w-7xl px-6 py-28">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <h2 className="font-display text-5xl font-extrabold tracking-[-0.035em] sm:text-6xl">{liveApps.heading}</h2>
