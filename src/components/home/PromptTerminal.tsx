@@ -93,11 +93,22 @@ export default function PromptTerminal({ startShown = false }: { startShown?: bo
   return (
     <div ref={rootRef} className="overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)]">
       <div className="flex items-center gap-3 border-b border-line px-5 py-4 font-mono text-sm">
-        <span className="text-accent" aria-hidden>&gt;</span>
-        <span className="min-w-0 flex-1 truncate" aria-live="off">
-          {command.slice(0, typed)}
-          {phase === "typing" && <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent" aria-hidden />}
-        </span>
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <span className="text-accent" aria-hidden>&gt;</span>
+          {/* Wraps on narrow screens. Every prompt sits invisibly in the same cell, so the line is always as tall as the longest one and nothing below jumps while it types. */}
+          <span className="grid min-w-0 flex-1 break-words" aria-live="off">
+            {apps.map((a) => (
+              <span key={a.name} className="invisible col-start-1 row-start-1">
+                build {a.prompt}
+                <span className="ml-0.5 inline-block w-2" />
+              </span>
+            ))}
+            <span className="col-start-1 row-start-1">
+              {command.slice(0, typed)}
+              {phase === "typing" && <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent" aria-hidden />}
+            </span>
+          </span>
+        </div>
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
