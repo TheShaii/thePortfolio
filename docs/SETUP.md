@@ -55,11 +55,12 @@ Screenshots and test PDFs go in `.shots/`; it and `.playwright-cli/` are git-ign
 
 ## Update the CV
 
-The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web page, so edit the page, not the PDF:
+The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) was generated from a web page that was removed before release (milestone 9). To change the CV, bring that page back from git, edit it, regenerate the PDF, then remove the page again:
 
-1. Edit the content in `src/app/previews/cv/_cv/data.ts` (layout: `CvClassic.tsx`, print styles: `cv.css`).
-2. `npm run build && npm start`, then check it at http://localhost:3000/previews/cv/a (it must stay two A4 pages).
-3. Save the PDF with the `playwright-cli` skill, using an absolute path inside the project:
+1. `git checkout 5a72b84 -- src/app/previews/cv` (the last commit that has it).
+2. Edit `src/app/previews/cv/_cv/data.ts` (layout: `CvClassic.tsx`, print styles: `cv.css`).
+3. `npm run build && npm start`, then check http://localhost:3000/previews/cv/a (it must stay two A4 pages).
+4. Save the PDF with the `playwright-cli` skill, using an absolute path inside the project:
 
    ```bash
    playwright-cli open http://localhost:3000/previews/cv/a
@@ -67,19 +68,17 @@ The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web
    playwright-cli close
    ```
 
-4. Read the PDF's text back (no street address or phone; sections in order) before committing.
+5. Read the PDF's text back (no street address or phone; sections in order), then delete `src/app/previews/` again before committing.
 
 ## Project layout
 
 - `src/app/` — pages and layouts (Next.js App Router); `globals.css` holds the design tokens and shared animations
-- `src/app/previews/q/` — the approved design mock-up at `/previews/q`, kept as a reference until the project is finished
 - `src/components/` — site components (header, footer, social icons, contact pop-up, grid background); `src/components/home/` — home page sections; `src/components/apps/` — parts shared by the apps section and app pages
 - `src/app/actions/contact.ts` — the Server Action that sends the contact form; `src/lib/contact.ts` — its validation and email text (plain functions, for unit tests)
 - `tests/unit/` — Vitest tests (contact rules, the contact action with a fake Resend, content checks); `tests/e2e/` — Playwright flows and axe scans; configs in `vitest.config.mts` and `playwright.config.ts`
 - `src/content/` — all site copy and the apps list (with each app's tech)
 - `src/assets/apps/` — app screenshots, imported by `src/content/apps.ts`
 - `src/hooks/` — shared React hooks
-- `src/app/previews/cv/` — the CV source page at `/previews/cv/a`, used to generate the CV PDF (see "Update the CV")
 - `public/` — static files served as-is: `ShairaAndreaSantos_CV.pdf`
 - `docs/` — plan and project docs
 

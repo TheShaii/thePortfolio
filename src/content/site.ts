@@ -48,6 +48,14 @@ export const contactForm = {
   failed: "Sorry, it couldn't be sent. Please email me directly:",
 };
 
+// The page shown for an address that doesn't exist.
+export const notFoundPage = {
+  code: "404",
+  heading: "This page could not be found.",
+  body: "The link may be old or mistyped. Everything I've built is on the home page.",
+  home: "Back to the home page",
+};
+
 // Profiles linked in the footer (site only; the CV keeps just the email).
 export const socials = [
   { label: "GitHub", href: "https://github.com/TheShaii" },

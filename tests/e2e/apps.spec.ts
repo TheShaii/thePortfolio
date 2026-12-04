@@ -20,8 +20,31 @@ for (const [i, slug] of order.entries()) {
   });
 }
 
+test("an unknown address returns 404 with the site's own not-found page", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: "Back to the home page" })).toHaveAttribute("href", "/");
+});
+
+// With Cache Components the page starts streaming before the slug is checked, so the first visit can be a 200 (accepted risk, docs/SECURITY.md).
 test("an unknown app shows the not-found page and isn't indexed", async ({ page }) => {
   await page.goto("/apps/does-not-exist");
+  await expect(page.getByRole("link", { name: "Back to the home page" })).toBeVisible();
   await expect(page.getByText(/could not be found/i)).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("search engines get robots.txt, a sitemap of every page, and sharing tags", async ({ page, request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /");
+  expect(robots).toMatch(/Sitemap: .*\/sitemap\.xml/);
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const slug of order) expect(sitemap).toContain(`/apps/${slug}</loc>`);
+
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await page.goto("/apps/thevault");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /thevault/);
 });

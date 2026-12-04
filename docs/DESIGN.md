@@ -3,29 +3,13 @@
 Chosen on 2026-12-04 from the side-by-side previews (milestone 2): **Option L4 · Zoom into the terminal**, with a graph-paper grid (picked on 2026-12-04 from a follow-up grid comparison).
 In short: Option B's black and gold, Option A's bold sans headlines, a full-screen headline that you scroll "through" into a live prompt terminal.
 
-## Working mock-up
+## Mock-up
 
-The chosen preview is kept as a working mock-up at `/previews/q` (`src/app/previews/q/`), with every piece it uses inside that folder. It is the reference for the real build: when something needs to change, check or try it there first. All other previews were deleted. The page is marked `noindex`.
-
-| File | What it is |
-|---|---|
-| `page.tsx` | The page: assembles the parts below |
-| `layout.tsx`, `mockup.css` | `noindex` metadata; entrance, press and easing styles |
-| `content.ts` | All copy: person, apps, stack, timeline, nav |
-| `fonts.ts` | Bricolage Grotesque, Inter, JetBrains Mono |
-| `useReducedMotion.ts` | Reduced-motion hook |
-| `_parts/goldSans.ts` | Colour tokens and font classes (the theme) |
-| `_parts/Combined.tsx` | Page layout: header, hero slot, About, stack, Live now, footer |
-| `_parts/ZoomHero.tsx` | Hero with the scroll zoom into the terminal |
-| `_parts/PromptHero.tsx` | The prompt terminal |
-| `_parts/GridBackground.tsx` | Grid background with the cursor light |
-| `_parts/graphPaper.ts` | The graph-paper pattern |
-| `_parts/Timeline.tsx` | Horizontal "How I got here" timeline |
-| `_parts/StackMarquee.tsx` | Drifting tech stack rows |
+The chosen preview was kept as a working mock-up at `/previews/q` while the site was built, then deleted before release (milestone 9, user's choice). It can be viewed again with `git checkout 5a72b84 -- src/app/previews/q`.
 
 App screenshots are in `src/assets/apps/` (shared with the real site), imported rather than served from `public/` so a changed screenshot gets a new URL instead of a cached old one.
 
-The real site builds from these parts in `src/components/` (see `docs/SETUP.md`); the mock-up itself is left unchanged.
+The real site is built in `src/components/` (see `docs/SETUP.md`).
 
 ## Colour tokens
 
@@ -63,7 +47,7 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 
 ## Page structure
 
-1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; nav hidden on phones. Sticky at the top (`--bg` at 85% with a blur and a `--line` bottom border), above the pinned hero and timeline (milestone 7).
+1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; on phones a burger menu instead (milestone 9). Sticky at the top (`--bg` at 85% with a blur and a `--line` bottom border), above the pinned hero and timeline (milestone 7).
 2. Hero (ZoomHero): headline "Engineer by profession. / **Builder by passion.**", tagline, "See all four apps" and "Download CV" buttons, the prompt terminal below. Graph paper behind it.
 3. How I got here (`#resume`): heading with a "Download CV" button, horizontal timeline cards that slide sideways while pinned (the last one gold); a grid with reduced motion (milestone 6).
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
@@ -93,15 +77,17 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Each app has a detail page at `/apps/<slug>`: title and tagline, Open button, full screenshot, "What it does", "Built with", and a "Next app" link.
 - About (milestone 5, 2026-12-04): text only, **no photo** (user's choice). Built as in the mock-up; the skills band (two drifting rows at 90 px/s, still with reduced motion) follows it. Screen readers get the skills as a plain list; the moving rows are hidden from them. One graph-paper ground fades in at About and runs behind About, skills and Live now.
 - Hero terminal screen area is 2:1 (was 16:10 in the mock-up) so the full-width app screenshots aren't trimmed at the sides; TheHunt's older 16:10 screenshot loses a little at the bottom.
-- CV (milestone 6): **design A, Classic**, chosen from three previews. White A4, one column, Inter, dark-gold (#8a6510) section labels (the site gold is too light on paper), " | " separators; built to be ATS-friendly. Source and print styles in `src/app/previews/cv/`.
+- CV (milestone 6): **design A, Classic**, chosen from three previews. White A4, one column, Inter, dark-gold (#8a6510) section labels (the site gold is too light on paper), " | " separators; built to be ATS-friendly. Its source page was removed before release; restore it from git to edit (see `docs/SETUP.md`).
 - How I got here (milestone 6, 2026-12-04): built as in the mock-up and placed right after the hero; six cards from the CV (2019 to 2026), the last one ("Four live apps, built with Claude Code") gold. "Download CV" in its heading row and in the hero, both saving `ShairaAndreaSantos_CV.pdf`.
 - Real name and email shown on the site (milestone 6, user's choice), matching the CV.
 - Contact (milestone 7, 2026-12-04): **option C, round icon buttons**, chosen from three footer previews (A text links under the email, B three large links in a row, C icon buttons). GitHub and LinkedIn on the site only, not on the CV (user's choice). Profile URLs in `socials` in `src/content/site.ts`; icons (Simple Icons paths) in `src/components/SocialIcon.tsx`. Previews deleted.
 - Contact form (milestone 7, 2026-12-04): **option A, pop-up**, chosen from three previews (A pop-up, B its own Contact page, C the footer opening into the form). "Good things start here." (footer heading, user's wording; was "Let's build something") opens it; the pop-up's own title is "Let's connect." and the message box hint reads "Got something to talk about?". Clickable cue (user's choice): a gold outline manicule after the heading, an old printer's pointing hand with a shirt cuff, tilted to point up-left (option 4 of five pointer previews: outline link hand, cartoon glove, duotone hand, manicule, minimal finger; drawn for the site, not a stock icon), its fingertip at the full stop, tapping up-left every 1.8s while a thin ring ripples from the fingertip (every 0.9s on hover; still and without the ring with reduced motion; placed absolutely so it never changes the line height), and a small gold mono label "Send me a message" (underlined on hover) that fades in above the heading on hover or keyboard focus while the heading turns gold; on touch screens the label is always shown. The email address under the heading stays a mailto link. Panel `--panel`, 16px radius, max 36rem wide, backdrop `--bg` at 70% with a blur; fields 48px tall with a gold focus border; gold "Send message" button; status line under it. Copy in `contactForm` in `src/content/site.ts`.
 - Tab icon (2026-12-04, user's choice): TheNexus logo (gold hexagon), copied from TheNexus's `src/app/favicon.ico` (16 to 64px) into `src/app/favicon.ico`, replacing the Next.js default.
+- Phone menu (milestone 9, 2026-12-04, user's choice: "a burger menu"): a 48px round button with three lines that turn into an ✕; it drops a solid panel under the sticky header with the four links in the display font (64px rows, dividers). A link or Esc closes it; hidden from 768px up, where the inline nav shows.
+- 404 page (milestone 9): header, "404" in gold mono, "This page could not be found.", a short line and a gold "Back to the home page" button over the graph paper, then the footer. Copy in `notFoundPage`.
+- Sharing card (milestone 9): `src/app/opengraph-image.png`, 1200×630, the hero headline (cream and gold) on graph paper with the name and "Four live apps · built with Claude Code" in mono. App pages share their own screenshot instead.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points
 
-- The header nav is hidden on phones, as in the mock-up. Apps and About now exist, so a phone menu needs a design decision (side-by-side previews) before release.
 - Optional: a 2:1 TheHunt screenshot, so it fills the terminal like the other three.

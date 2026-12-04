@@ -18,10 +18,10 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 ## Personal data
 
 - **Old CV** (`ShairaAndreaSantos_CV_2026.pdf`, project root) contains the home address and phone. It was deleted by the user in milestone 6, when the `*CV*.pdf` ignore rule was removed at the user's request. Never commit a CV that has the address or phone.
-- **Public CV** (`public/ShairaAndreaSantos_CV.pdf`) shows the name, "Quezon City, Philippines" and the Gmail address, by the user's choice; no street address or phone. Its extracted text was checked before commit. Regenerate it only from `src/app/previews/cv/` (see `docs/SETUP.md`).
+- **Public CV** (`public/ShairaAndreaSantos_CV.pdf`) shows the name, "Quezon City, Philippines" and the Gmail address, by the user's choice; no street address or phone. Its extracted text was checked before commit. Regenerate it only from the CV page restored from git (see `docs/SETUP.md`, Update the CV).
 - **No ignore rule for CVs any more:** a CV PDF dropped anywhere in the project would show up in `git status`. Stage files by name, never `git add -A`, and check every staged PDF.
 - **App screenshots** can show the signed-in owner's email. It appeared in both TheNexus screenshots supplied (milestones 4 and 5) and was covered with matching background before commit. Rule: inspect every new screenshot before it goes into `src/assets/apps/`.
-- **Name and email on the site** are the owner's real ones (milestone 6, by the user's choice), matching the public CV. The approved mock-up at `/previews/q` keeps its placeholders.
+- **Name and email on the site** are the owner's real ones (milestone 6, by the user's choice), matching the public CV. 
 - **Social links** (milestone 7): public GitHub and LinkedIn profile URLs in the footer, by the user's choice; not on the CV. They open in a new tab with `rel="noopener noreferrer"`, so the opened page gets no handle back to the site.
 
 ## Contact form (milestone 7)
@@ -35,10 +35,9 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 
 ## Accepted risks
 
-- **Unknown app pages return HTTP 200** (`/apps/<unknown>`): with Cache Components the shell is sent before the slug check, so the not-found page streams with `<meta name="robots" content="noindex">` instead of a 404 status. Low risk (no data exposed; not indexed). A real 404 would need a Proxy check. Accepted in milestone 4.
+- **Unknown app pages return HTTP 200** (`/apps/<unknown>`): with Cache Components the shell is sent before the slug check, so the not-found page streams with `<meta name="robots" content="noindex">` instead of a 404 status. Low risk (no data exposed; not indexed). A real 404 would need a Proxy check (`dynamicParams = false` is not available with Cache Components). Accepted in milestone 4; still true in milestone 9, where the 404 page got the site's design and every other unknown address returns a real 404.
 - **Real email is public** on the site and in the CV (milestone 6, user's choice), so it may attract spam. No phone or street address anywhere. Accepted by the user.
 - **Contact form rate limit is per server instance** (in memory): a determined sender could get past it across instances. Low risk for a portfolio; Resend's daily cap limits the damage. Accepted in milestone 7.
-- **`/previews/q` and `/previews/cv/a` are reachable** by URL (`noindex`, not linked). The CV page shows the same data as the public PDF; the mock-up only placeholders. Decide before release whether to keep them (see `docs/PLAN.md`, Open items).
 
 ## Milestone checks
 

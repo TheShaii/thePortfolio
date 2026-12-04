@@ -16,7 +16,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const app = apps.find((a) => a.slug === slug);
-  return app ? { title: `${app.name} · ${app.line}`, description: app.summary } : {};
+  if (!app) return {};
+  const title = `${app.name} · ${app.line}`;
+  // Shared links show the app's own screenshot.
+  const image = { url: app.image.src, width: app.image.width, height: app.image.height, alt: `${app.name} screenshot` };
+  return { title, description: app.summary, openGraph: { title, description: app.summary, images: [image] }, twitter: { images: [image] } };
 }
 
 export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {

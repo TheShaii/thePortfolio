@@ -70,11 +70,11 @@
   - Fixed: axe reported low contrast in the hero because the graph-paper grid and cursor light were solid colour layers cut into lines by a CSS mask, which checkers can't see. The lines are now painted as background gradients; the look is unchanged and the scans pass.
   - Checks: lint, typecheck, build, `npm audit` (0), secret scan (no key outside `.env.local`). No email is sent by any test.
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
+  - Decisions (user, 2026-12-04): delete the preview pages; skip Prettier (ESLint is enough; a formatter would only reformat code); deploy on the free Vercel address; phone nav as a **burger menu** (user named it, so no previews).
+  - Done: `/previews/q` and `/previews/cv` deleted (restorable from `5a72b84`, see `docs/SETUP.md`); burger menu (`MobileMenu`); search and sharing: `metadataBase` from `VERCEL_PROJECT_PRODUCTION_URL`, Open Graph and Twitter tags, sharing card `opengraph-image.png`, app pages share their screenshot, `sitemap.xml`, `robots.txt`; styled 404 page (`not-found.tsx`). Tests added for the burger menu, 404, robots, sitemap and tags.
+  - Speed (measured with Playwright; Lighthouse via `npx` was blocked by the session's safety check): desktop home first paint 0.13s, largest paint 0.18s; phone with 4× CPU and slow 4G: first paint 1.1s, app page largest paint 1.0s, **home largest paint 4.0s** because the hero terminal's screenshot (the biggest thing on a phone) only appears after the typing animation. Layout shift 0 to 0.02. About 900KB per page (JS 609KB, fonts 99KB, CSS 97KB, images 15 to 84KB).
 
 ## Open items
 
-- Phone nav: hidden on phones, as in the mock-up; needs side-by-side previews and a decision before release (milestone 9).
 - Vercel framework preset for `theportfolio` is "Other"; set Next.js before the first deploy (milestone 9).
-- Prettier: deferred in milestone 1 ("decide before milestone 3") and never decided; ESLint only so far. Adding it needs a new dependency.
 - Optional: a new 2:1 TheHunt screenshot (the current one is 16:10 and loses a little at the bottom of the terminal).
-- Mock-up `/previews/q` and CV source `/previews/cv` stay until the project ends (the CV source is needed to regenerate the PDF); decide before release whether to keep them public (both are `noindex`).
