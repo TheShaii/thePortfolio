@@ -55,7 +55,7 @@ body {
 
 /* Blur-rise for supporting copy. */
 .blur-in {
-  animation: blur-in 900ms var(--ease-out-expo) both;
+  animation: blur-in 900ms var(--ease-out-expo) backwards; /* not "both": GSAP fades it out on scroll */
   animation-delay: calc(var(--i, 0) * 110ms + 350ms);
 }
 @keyframes blur-in {
@@ -77,7 +77,37 @@ body {
   transform: scale(0.97);
 }
 
+/* The contact heading's hand taps up-left at the words and a ring ripples from the fingertip; on hover it taps faster. */
+.tap-hand {
+  animation: tap-hand 1.8s var(--ease-out-expo) infinite;
+}
+.tap-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap-ring 1.8s ease-out infinite;
+}
+.group:hover :is(.tap-hand, .tap-ring),
+.group:focus-visible :is(.tap-hand, .tap-ring) {
+  animation-duration: 0.9s;
+}
+@keyframes tap-hand {
+  0%, 50%, 100% { translate: 0 0; }
+  25% { translate: -2px -2px; }
+}
+@keyframes tap-ring {
+  0%, 22% { opacity: 0; transform: scale(0.2); }
+  28% { opacity: 0.9; }
+  70%, 100% { opacity: 0; transform: scale(1.6); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tap-hand,
+  .tap-ring {
+    animation: none;
+  }
+  .tap-ring {
+    opacity: 0;
+  }
   .rise-line > span,
   .blur-in {
     animation: fade-in 400ms ease both;

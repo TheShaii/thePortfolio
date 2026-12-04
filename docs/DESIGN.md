@@ -63,13 +63,13 @@ All loaded with `next/font/google`. Hero headline: `clamp(3rem, 10.5vw, 10rem)`,
 
 ## Page structure
 
-1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; nav hidden on phones.
+1. Header: name (display font) left, nav (Apps, About, Resume, Contact) right; nav hidden on phones. Sticky at the top (`--bg` at 85% with a blur and a `--line` bottom border), above the pinned hero and timeline (milestone 7).
 2. Hero (ZoomHero): headline "Engineer by profession. / **Builder by passion.**", tagline, "See all four apps" and "Download CV" buttons, the prompt terminal below. Graph paper behind it.
 3. How I got here (`#resume`): heading with a "Download CV" button, horizontal timeline cards that slide sideways while pinned (the last one gold); a grid with reduced motion (milestone 6).
 4. About: "The day job keeps me *precise.* The side projects keep me curious." with the two About paragraphs.
 5. Tech stack: two rows of the stack in the display font, the second in gold.
 6. Live now: the four apps, in this order: TheNexus, TheHunt, TheVault, TheSight (the terminal cycles in the same order). Built as alternating rows (milestone 4).
-7. Footer (`#contact`): "Let's build something" as the email link with the address under it; GitHub and LinkedIn as round icon buttons (56px, open in a new tab) on the right, under it on phones (milestone 7).
+7. Footer (`#contact`, compact: 40px top and bottom padding): "Good things start here." opens the contact pop-up, with the email address (a mailto link) under it; GitHub and LinkedIn as round icon buttons (56px, open in a new tab) on the right, under it on phones (milestone 7).
 
 Copy lives in `src/content/`.
 
@@ -78,7 +78,7 @@ Copy lives in `src/content/`.
 Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 - **Entrances:** headline lines rise from a mask (1100ms, 110ms stagger); supporting copy blurs in (900ms).
-- **Hero zoom (desktop, 768px+):** the hero pins for 1.4 screens of scrolling (scrub 0.7). The headline scales to 3.2× while it blurs and fades; the terminal starts at scale 0.55, tilted 28° (rotateX), from its top edge 24px under the buttons, and rises to full size in the centre. On phones the hero is a plain stack with no pin.
+- **Hero zoom (desktop, 768px+):** the hero pins right under the sticky header from the first scroll, for 1.4 screens of scrolling (scrub 0.7). The headline scales to 3.2× while it blurs and fades; the terminal starts at scale 0.55, tilted 28° (rotateX), from its top edge 24px under the buttons, and rises to full size in the centre. On phones the hero is a plain stack with no pin.
 - **Prompt terminal:** types `build <prompt>` (14ms per letter), "building" for 0.6s, decodes the app name (0.5s), wipes the screenshot in, holds 2.2s, then moves to the next app. Pause/play button and app dots; it stops when off screen or the tab is hidden.
 - **Graph-paper grid:** fine lines every 16px (35% strength) with a stronger line every 64px, at 9% of `--ink`. Shown behind the hero (fading out towards the bottom) and from About through Live now (fading in at the top). How I got here, the tech stack band and the footer stay plain. On desktop a 260px gold light (60% `--accent`) follows the cursor and stays under it while scrolling.
 - **Timeline:** pinned and scrolled sideways (scrub 0.8) for as far as the cards are wide, with a gold progress line filling in. With reduced motion: no pin, the cards sit in a 1, 2 or 3 column grid.
@@ -97,6 +97,7 @@ Easing for entrances and hovers: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - How I got here (milestone 6, 2026-12-04): built as in the mock-up and placed right after the hero; six cards from the CV (2019 to 2026), the last one ("Four live apps, built with Claude Code") gold. "Download CV" in its heading row and in the hero, both saving `ShairaAndreaSantos_CV.pdf`.
 - Real name and email shown on the site (milestone 6, user's choice), matching the CV.
 - Contact (milestone 7, 2026-12-04): **option C, round icon buttons**, chosen from three footer previews (A text links under the email, B three large links in a row, C icon buttons). GitHub and LinkedIn on the site only, not on the CV (user's choice). Profile URLs in `socials` in `src/content/site.ts`; icons (Simple Icons paths) in `src/components/SocialIcon.tsx`. Previews deleted.
+- Contact form (milestone 7, 2026-12-04): **option A, pop-up**, chosen from three previews (A pop-up, B its own Contact page, C the footer opening into the form). "Good things start here." (footer heading, user's wording; was "Let's build something") opens it; the pop-up's own title is "Let's connect." and the message box hint reads "Got something to talk about?". Clickable cue (user's choice): a gold outline manicule after the heading, an old printer's pointing hand with a shirt cuff, tilted to point up-left (option 4 of five pointer previews: outline link hand, cartoon glove, duotone hand, manicule, minimal finger; drawn for the site, not a stock icon), its fingertip at the full stop, tapping up-left every 1.8s while a thin ring ripples from the fingertip (every 0.9s on hover; still and without the ring with reduced motion; placed absolutely so it never changes the line height), and a small gold mono label "Send me a message" (underlined on hover) that fades in above the heading on hover or keyboard focus while the heading turns gold; on touch screens the label is always shown. The email address under the heading stays a mailto link. Panel `--panel`, 16px radius, max 36rem wide, backdrop `--bg` at 70% with a blur; fields 48px tall with a gold focus border; gold "Send message" button; status line under it. Copy in `contactForm` in `src/content/site.ts`.
 - Screenshots render at quality 90 (`images.qualities` in `next.config.ts`); 75 softens small UI text.
 
 ## Open points
