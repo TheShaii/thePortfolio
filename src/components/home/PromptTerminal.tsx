@@ -32,11 +32,14 @@ function useScramble(text: string, run: boolean): string {
 }
 
 // A terminal that types "build <prompt>", then shows the app it built, cycling through the apps.
-export default function PromptTerminal() {
+// startShown: open with the first app already built (no typing first), so the screenshot paints at once.
+export default function PromptTerminal({ startShown = false }: { startShown?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [typedState, setTyped] = useState(0);
-  const [phaseState, setPhase] = useState<Phase>("typing");
+  const [typedState, setTyped] = useState(startShown ? Number.MAX_SAFE_INTEGER : 0);
+  const [phaseState, setPhase] = useState<Phase>(startShown ? "done" : "typing");
+  // The opening screenshot skips the assemble animation and loads first; later ones animate as usual.
+  const [opening, setOpening] = useState(startShown);
   const [pausedState, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const reduced = useReducedMotion();
@@ -71,6 +74,7 @@ export default function PromptTerminal() {
       timer = setTimeout(() => setPhase("done"), BUILD_MS);
     } else {
       timer = setTimeout(() => {
+        setOpening(false);
         setIndex((i) => (i + 1) % apps.length);
         setTyped(0);
         setPhase("typing");
@@ -80,6 +84,7 @@ export default function PromptTerminal() {
   }, [phase, typed, paused, visible, command.length]);
 
   const choose = (i: number) => {
+    setOpening(false);
     setIndex(i);
     setTyped(paused ? Number.MAX_SAFE_INTEGER : 0);
     setPhase(paused ? "done" : "typing");
@@ -124,7 +129,8 @@ export default function PromptTerminal() {
             fill
             sizes="(min-width: 944px) 896px, 100vw"
             quality={90}
-            className="animate-[assemble_1.2s_var(--ease-out-expo)_both] object-cover object-top motion-reduce:animate-none"
+            priority={opening}
+            className={`object-cover object-top ${opening ? "" : "animate-[assemble_1.2s_var(--ease-out-expo)_both] motion-reduce:animate-none"}`}
           />
         )}
       </div>
