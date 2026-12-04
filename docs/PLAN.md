@@ -72,6 +72,7 @@
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
   - Decisions (user, 2026-12-04): delete the preview pages; skip Prettier (ESLint is enough; a formatter would only reformat code); deploy on the free Vercel address; phone nav as a **burger menu** (user named it, so no previews).
   - Done: `/previews/q` and `/previews/cv` deleted (restorable from `5a72b84`, see `docs/SETUP.md`); burger menu (`MobileMenu`); search and sharing: `metadataBase` from `VERCEL_PROJECT_PRODUCTION_URL`, Open Graph and Twitter tags, sharing card `opengraph-image.png`, app pages share their screenshot, `sitemap.xml`, `robots.txt`; styled 404 page (`not-found.tsx`). Tests added for the burger menu, 404, robots, sitemap and tags.
+  - First deploy failed on Vercel's `npm install`: `@types/node` ^20 conflicted with Vitest 5 (wants ^22 or newer). Upgraded to ^24 (user approved), clean install and all checks green.
   - Speed (measured with Playwright; Lighthouse via `npx` was blocked by the session's safety check): desktop home first paint 0.13s, largest paint 0.18s; phone with 4× CPU and slow 4G: first paint 1.1s, app page largest paint 1.0s, **home largest paint 4.0s** because the hero terminal's screenshot (the biggest thing on a phone) only appears after the typing animation. Layout shift 0 to 0.02. About 900KB per page (JS 609KB, fonts 99KB, CSS 97KB, images 15 to 84KB).
 
 ## Open items
