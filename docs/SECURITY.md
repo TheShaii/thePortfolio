@@ -52,3 +52,4 @@ The site is static apart from the contact form (milestone 7): no auth, cookies o
 | 5. About me | 0 vulnerabilities | clean | Owner's email covered in new TheNexus screenshot |
 | 6. Resume / CV | 0 vulnerabilities | clean (only hit: the owner's email in the CV, intentional) | CV PDF text checked: no address or phone |
 | 7. Contact | 0 vulnerabilities | clean (only hits: words in the design skill's own files) | Contact form reviewed: server validation, plain-text email, honeypot, rate limit, key only in env |
+| 8. Testing | 0 vulnerabilities | clean | Test dependencies added (Vitest, Vite, Playwright, axe), all pinned; tests never call Resend (fake `fetch`, fake key, no valid submit in browser tests) |

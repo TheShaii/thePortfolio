@@ -63,7 +63,12 @@
   - Resend key added by the user (2026-12-04) to `.env.local` and to Vercel (Production and Preview). Real send test: delivered to the owner's Gmail.
   - Checks: lint, typecheck, build, impeccable detect (only the known hero-headline note), `npm audit` (0), secret scan (no key outside `.env.local`), playwright-cli at 1440/1024/390 (no overflow, no console errors), form paths (sent, invalid, failed, too many, honeypot, typed values kept on failure).
 - After milestone 7 (user, 2026-12-04): browser tab icon is now TheNexus logo (`src/app/favicon.ico`, copied from TheNexus).
-- [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
+- [x] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
+  - Tools added (user approved, 2026-12-04), pinned dev dependencies: Vitest 5.1.2 (needs Vite 8.4.1 as a peer), @playwright/test 1.65.2, @axe-core/playwright 4.14.1. Scripts `npm test` and `npm run test:e2e` (see `docs/SETUP.md`).
+  - Unit and integration (19): contact rules (blank, too long, bad emails, files, trimming, honeypot, plain-text email); the contact action with a fake Resend (sent with the right payload, invalid keeps values, bot, missing key, Resend error or unreachable, 3-per-10-minutes limit and its reset); content (four apps in order, unique slugs, https links, CV path).
+  - Browser flows (21 tests × 4 sizes: desktop 1440, laptop 1024, phone 390, reduced motion): home loads without console errors or sideways scroll, sticky header, nav anchors, both CV buttons and the PDF, app rows and pages with "Next app", unknown app is noindex, social links, contact pop-up (focus, Esc, close, browser and server validation, honeypot, hover hint / always on touch), hero pin under the header, reduced motion (no pin, timeline grid, still hand), axe scans of home, an app page and the open pop-up. Stable over repeated runs (156 passes, no flakes).
+  - Fixed: axe reported low contrast in the hero because the graph-paper grid and cursor light were solid colour layers cut into lines by a CSS mask, which checkers can't see. The lines are now painted as background gradients; the look is unchanged and the scans pass.
+  - Checks: lint, typecheck, build, `npm audit` (0), secret scan (no key outside `.env.local`). No email is sent by any test.
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
 
 ## Open items
@@ -71,6 +76,5 @@
 - Phone nav: hidden on phones, as in the mock-up; needs side-by-side previews and a decision before release (milestone 9).
 - Vercel framework preset for `theportfolio` is "Other"; set Next.js before the first deploy (milestone 9).
 - Prettier: deferred in milestone 1 ("decide before milestone 3") and never decided; ESLint only so far. Adding it needs a new dependency.
-- No test runner yet; planned for milestone 8.
 - Optional: a new 2:1 TheHunt screenshot (the current one is 16:10 and loses a little at the bottom of the terminal).
 - Mock-up `/previews/q` and CV source `/previews/cv` stay until the project ends (the CV source is needed to regenerate the PDF); decide before release whether to keep them public (both are `noindex`).
