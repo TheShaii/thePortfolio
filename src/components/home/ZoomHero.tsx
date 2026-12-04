@@ -75,7 +75,7 @@ export default function ZoomHero() {
         ref={cardRef}
         className="mt-14 w-full max-w-4xl md:absolute md:inset-x-6 md:inset-y-0 md:m-auto md:h-fit md:w-auto motion-reduce:md:static motion-reduce:md:mt-14 motion-reduce:md:w-full"
       >
-        <PromptTerminal />
+        <PromptTerminal startShown />
       </div>
     </section>
   );
