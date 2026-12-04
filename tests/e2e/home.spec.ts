@@ -25,7 +25,7 @@ test("the header stays at the top while scrolling", async ({ page }) => {
 });
 
 test("nav links jump to their sections", async ({ page, isMobile }) => {
-  test.skip(isMobile, "The nav is hidden on phones (open item: phone menu).");
+  test.skip(isMobile, "Phones use the burger menu (tested below).");
   await page.goto("/");
   for (const [label, id] of [["About", "about"], ["Apps", "apps"], ["Resume", "resume"], ["Contact", "contact"]]) {
     await page.locator("header nav").getByRole("link", { name: label }).click();
@@ -67,4 +67,32 @@ test("footer links to GitHub and LinkedIn in a new tab", async ({ page }) => {
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/TheShaii");
   await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /^https:\/\/www\.linkedin\.com\/in\//);
   for (const link of await footer.locator("a[target=_blank]").all()) await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+});
+
+test("on phones the burger menu opens the nav, jumps to a section and closes", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "The burger menu is for phones only.");
+  await page.goto("/");
+  const burger = page.getByRole("button", { name: "Open menu" });
+  await expect(burger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#mobile-menu")).toBeHidden();
+
+  await burger.click();
+  await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+  const menu = page.locator("#mobile-menu");
+  await expect(menu.getByRole("link")).toHaveText(["Apps", "About", "Resume", "Contact"]);
+
+  await menu.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/#about$/);
+  await expect(menu).toBeHidden();
+  await expect(page.locator("#about")).toBeInViewport();
+
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
+test("the burger menu is hidden on larger screens", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop and laptop only.");
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
 });
