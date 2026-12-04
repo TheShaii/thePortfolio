@@ -31,8 +31,22 @@ npm run build   # production build
 npm start       # serve the production build
 ```
 
+## Test
+
+```bash
+npm test           # unit and integration tests (Vitest, tests/unit)
+npm run build      # the browser tests run against the production build
+npm run test:e2e   # browser flows and accessibility (Playwright + axe, tests/e2e)
+```
+
+- First time only: `npx playwright install chromium` downloads the test browser.
+- `test:e2e` starts its own server on port 3200 at four sizes: desktop 1440, laptop 1024, phone 390 (touch) and desktop with reduced motion.
+- No test ever sends an email. The contact action's tests replace Resend with a fake `fetch`; the browser tests give the server a fake key and never submit a valid form.
+- Results and traces of failed runs go to `.playwright-results/` (git-ignored).
+
 Before each milestone is ticked, also run:
 
+- `npm test` and `npm run test:e2e` (all green)
 - `.agents/skills/impeccable/scripts/impeccable detect --json <changed files>` (design check, expect `[]`)
 - `npm audit` (expect 0 vulnerabilities) and a secret scan of `src`, `docs` and `public`
 - A smoke test with the `playwright-cli` skill on the production build at 1440, 1024 and 390px wide (no sideways scroll, no console errors), including reduced motion. For the contact form: open it from the footer, send once (arrives in the owner's inbox), and check the invalid, failed and too-many messages
@@ -61,6 +75,7 @@ The downloadable CV (`public/ShairaAndreaSantos_CV.pdf`) is generated from a web
 - `src/app/previews/q/` — the approved design mock-up at `/previews/q`, kept as a reference until the project is finished
 - `src/components/` — site components (header, footer, social icons, contact pop-up, grid background); `src/components/home/` — home page sections; `src/components/apps/` — parts shared by the apps section and app pages
 - `src/app/actions/contact.ts` — the Server Action that sends the contact form; `src/lib/contact.ts` — its validation and email text (plain functions, for unit tests)
+- `tests/unit/` — Vitest tests (contact rules, the contact action with a fake Resend, content checks); `tests/e2e/` — Playwright flows and axe scans; configs in `vitest.config.mts` and `playwright.config.ts`
 - `src/content/` — all site copy and the apps list (with each app's tech)
 - `src/assets/apps/` — app screenshots, imported by `src/content/apps.ts`
 - `src/hooks/` — shared React hooks

@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 
 export type GridPattern = {
-  mask: string;
+  // Line layers, written in black; each layer is painted in the grid colour (see layer below).
+  lines: string;
   size: string;
   // How strong the resting pattern is, as a % of the ink colour.
   strength: number;
@@ -12,7 +13,7 @@ export type GridPattern = {
 
 // Graph paper: fine 16px lines with a stronger line every 64px.
 export const graphPaper: GridPattern = {
-  mask: [
+  lines: [
     "linear-gradient(black 1px, transparent 1px)",
     "linear-gradient(90deg, black 1px, transparent 1px)",
     "linear-gradient(rgba(0,0,0,0.35) 1px, transparent 1px)",
@@ -57,12 +58,13 @@ export default function GridBackground({ pattern = graphPaper, fade = "down" }: 
     };
   }, []);
 
+  // The lines are painted as background images rather than a solid colour cut out by a mask:
+  // it looks the same, and accessibility checkers (which ignore masks) don't mistake it for a solid panel behind the text.
   const layer = (colour: string): CSSProperties => ({
-    backgroundColor: colour,
-    maskImage: pattern.mask,
-    maskSize: pattern.size,
-    WebkitMaskImage: pattern.mask,
-    WebkitMaskSize: pattern.size,
+    backgroundImage: pattern.lines
+      .replaceAll("rgba(0,0,0,0.35)", `color-mix(in srgb, ${colour} 35%, transparent)`)
+      .replaceAll("black", colour),
+    backgroundSize: pattern.size,
   });
 
   return (
