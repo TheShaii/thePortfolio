@@ -50,17 +50,25 @@
   - Checks: lint, typecheck, build, impeccable detect (no findings), `npm audit` (0), secret scan, CV text read back, playwright-cli at 1440/1024/390 (no overflow, no console errors, reduced motion). Merged as PR #8.
   - Site now shows the real name and email (user's choice), matching the CV.
   - `*CV*.pdf` removed from `.gitignore` (user's choice); the old CV with address and phone was deleted by the user. `/.playwright-cli/` snapshots ignored.
-- [x] 7. Contact: email and social links (contact form only if wanted later)
+- [x] 7. Contact: email, social links and a contact form
   - Decided (user): add links to GitHub and LinkedIn. LinkedIn: `https://www.linkedin.com/in/shaira-andrea-santos-60245b18a/` (given 2026-12-04). GitHub: `https://github.com/TheShaii` (confirmed 2026-12-04). Links go on the site only, not on the CV (user's choice).
   - **Footer chosen: C, round icon buttons** (from previews A text links, B three large links, C icon buttons; previews deleted). Built in `SiteFooter` with `SocialIcon`; links in `socials` (`src/content/site.ts`), opening in a new tab with `rel="noopener noreferrer"`.
   - Checks: lint, typecheck, build, impeccable detect (no new findings; its existing advisory notes are on the hero and app rows), `npm audit` (0), secret scan, playwright-cli at 1440/1024/390 (no overflow, no console errors, link targets and 56px tap size checked).
-  - Contact form: not added; still only if wanted later.
+  - Footer merged as PR #10. Then (user, 2026-12-04): **sticky nav** and a **contact form** that emails the owner, on `feature/contact-form`.
+  - Sticky header (dark, 85% opaque, blurred, bottom line, above the pinned sections). The hero now pins under the header from the first pixel of scrolling; before, it slid up 77px (the header height) and then stopped, which read as a jump. Also fixed: the hero buttons never faded out on scroll, because the CSS entrance kept its end state (`animation-fill-mode: both`); now `backwards`, with explicit GSAP start values.
+  - **Form chosen: A, pop-up** (from previews A pop-up, B its own /contact page, C the footer opening into the form; previews deleted). The footer heading (now "Good things start here.") opens a native `<dialog>` (Esc, close button or a click outside closes it); without JavaScript it stays a mailto link. Name, email, message; plain-text email to the owner with Reply-To set to the visitor. Pop-up title: "Let's connect."; message hint: "Got something to talk about?".
+  - **Email: Resend, free account set up by the user** (user's choice). Resend through the Vercel Marketplace had no free plan (Pro $20/month or Scale $90/month only) and needs an owned domain. The free plan (3,000/month, 100/day) without a domain sends from `onboarding@resend.dev`, only to the Resend account's own address, which is the owner's inbox. Called with `fetch` from a Server Action; no new dependency. Key in `RESEND_API_KEY` (Vercel env and `.env.local`, see `docs/SETUP.md`).
+  - Vercel project `theportfolio` created and linked (2026-12-04) so env vars can be set; **GitHub not connected and nothing deployed** (launch stays in milestone 9). Its framework preset shows "Other": set it to Next.js at deploy time.
+  - Footer heading wording settled with the user: "Good things start here." with a tilted manicule (printer's pointing hand) tapping at the full stop and "Send me a message" on hover; pop-up title "Let's connect." (see `docs/DESIGN.md`).
+  - Resend key added by the user (2026-12-04) to `.env.local` and to Vercel (Production and Preview). Real send test: delivered to the owner's Gmail.
+  - Checks: lint, typecheck, build, impeccable detect (only the known hero-headline note), `npm audit` (0), secret scan (no key outside `.env.local`), playwright-cli at 1440/1024/390 (no overflow, no console errors), form paths (sent, invalid, failed, too many, honeypot, typed values kept on failure).
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
 
 ## Open items
 
 - Phone nav: hidden on phones, as in the mock-up; needs side-by-side previews and a decision before release (milestone 9).
+- Vercel framework preset for `theportfolio` is "Other"; set Next.js before the first deploy (milestone 9).
 - Prettier: deferred in milestone 1 ("decide before milestone 3") and never decided; ESLint only so far. Adding it needs a new dependency.
 - No test runner yet; planned for milestone 8.
 - Optional: a new 2:1 TheHunt screenshot (the current one is 16:10 and loses a little at the bottom of the terminal).

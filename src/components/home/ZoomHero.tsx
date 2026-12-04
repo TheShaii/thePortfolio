@@ -29,11 +29,13 @@ export default function ZoomHero() {
     mm.add("(min-width: 768px)", () => {
       // Start the shrunken card just under the buttons. It scales and tilts from its top edge, so its top stays put.
       const startY = () => meta.offsetTop + meta.offsetHeight + GAP_BELOW_BUTTONS - card.offsetTop;
+      // Pin under the sticky header from the very first scroll, so the hero never slides up first and then stops.
+      const headerHeight = () => document.querySelector("header")?.offsetHeight ?? 0;
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: section, start: "top top", end: () => `+=${window.innerHeight * ZOOM_SCREENS}`, pin: true, scrub: 0.7, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: section, start: () => `top ${headerHeight()}px`, end: () => `+=${window.innerHeight * ZOOM_SCREENS}`, pin: true, scrub: 0.7, invalidateOnRefresh: true },
       });
       tl.to("[data-zoom-title]", { scale: 3.2, opacity: 0, filter: "blur(14px)", ease: "power2.in" }, 0)
-        .to(meta, { y: -60, opacity: 0, ease: "power1.in" }, 0)
+        .fromTo(meta, { y: 0, opacity: 1 }, { y: -60, opacity: 0, ease: "power1.in" }, 0)
         .fromTo(card, { y: startY, scale: START_SCALE, rotateX: 28, transformOrigin: "50% 0%" }, { y: 0, scale: 1, rotateX: 0, ease: "power2.out" }, 0.15);
     }, section);
     // Web fonts change the headline's height; re-measure the start position once they have loaded.

@@ -24,15 +24,25 @@ Installed 2026-12-03 in `.claude/skills/` (impeccable lives in `.agents/skills/`
 - **Name and email on the site** are the owner's real ones (milestone 6, by the user's choice), matching the public CV. The approved mock-up at `/previews/q` keeps its placeholders.
 - **Social links** (milestone 7): public GitHub and LinkedIn profile URLs in the footer, by the user's choice; not on the CV. They open in a new tab with `rel="noopener noreferrer"`, so the opened page gets no handle back to the site.
 
+## Contact form (milestone 7)
+
+- **Input:** checked again on the server (`src/lib/contact.ts`): name 1-100 characters, a valid email up to 200, message 10-5,000. The email is plain text, so nothing typed becomes HTML; the visitor's address only goes in Reply-To.
+- **Bots:** a hidden honeypot field (`company`); a filled one gets a fake "sent" and nothing is sent.
+- **Rate limit:** 3 sends per visitor IP per 10 minutes, kept in server memory, so per instance and reset on a cold start. Resend's free cap (100 a day) is the hard limit behind it. Cloudflare Turnstile can be added if spam gets through.
+- **Secret:** `RESEND_API_KEY` lives only in `.env.local` (git-ignored) and Vercel env vars; `.env.example` lists the name with no value. Server logs record only that sending failed and Resend's status code, never the message or the visitor's details.
+- **External service:** messages pass through Resend (resend.com), under the owner's own free account.
+- `.vercel/` (project link) and `.env.local` (holds a Vercel OIDC token after `vercel link`) are git-ignored.
+
 ## Accepted risks
 
 - **Unknown app pages return HTTP 200** (`/apps/<unknown>`): with Cache Components the shell is sent before the slug check, so the not-found page streams with `<meta name="robots" content="noindex">` instead of a 404 status. Low risk (no data exposed; not indexed). A real 404 would need a Proxy check. Accepted in milestone 4.
 - **Real email is public** on the site and in the CV (milestone 6, user's choice), so it may attract spam. No phone or street address anywhere. Accepted by the user.
+- **Contact form rate limit is per server instance** (in memory): a determined sender could get past it across instances. Low risk for a portfolio; Resend's daily cap limits the damage. Accepted in milestone 7.
 - **`/previews/q` and `/previews/cv/a` are reachable** by URL (`noindex`, not linked). The CV page shows the same data as the public PDF; the mock-up only placeholders. Decide before release whether to keep them (see `docs/PLAN.md`, Open items).
 
 ## Milestone checks
 
-The site is static: no backend, forms, auth, cookies or user input, so injection, access control and session checks don't apply yet. External links to the apps use `target="_blank"` with `rel="noopener noreferrer"`.
+The site is static apart from the contact form (milestone 7): no auth, cookies or stored data. External links to the apps use `target="_blank"` with `rel="noopener noreferrer"`.
 
 | Milestone | `npm audit` | Secret scan (keys, tokens, passwords, personal email, phone patterns in `src`, `docs`) | Notes |
 |---|---|---|---|
@@ -41,3 +51,4 @@ The site is static: no backend, forms, auth, cookies or user input, so injection
 | 4. Apps showcase | 0 vulnerabilities | clean | Owner's email covered in TheNexus screenshot |
 | 5. About me | 0 vulnerabilities | clean | Owner's email covered in new TheNexus screenshot |
 | 6. Resume / CV | 0 vulnerabilities | clean (only hit: the owner's email in the CV, intentional) | CV PDF text checked: no address or phone |
+| 7. Contact | 0 vulnerabilities | clean (only hits: words in the design skill's own files) | Contact form reviewed: server validation, plain-text email, honeypot, rate limit, key only in env |

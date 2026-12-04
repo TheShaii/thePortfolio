@@ -26,7 +26,26 @@ export const heroActions = {
 };
 
 export const footer = {
-  cta: "Let's build something",
+  cta: "Good things start here.",
+  ctaHint: "Send me a message",
+};
+
+// The contact pop-up opened by the footer heading.
+export const contactForm = {
+  title: "Let's connect.",
+  close: "Close",
+  name: "Name",
+  namePlaceholder: "Your name",
+  email: "Email",
+  emailPlaceholder: "you@example.com",
+  message: "Message",
+  messagePlaceholder: "Got something to talk about?",
+  send: "Send message",
+  sending: "Sending…",
+  sent: "Thanks, your message is on its way. I'll reply by email.",
+  invalid: "Please add your name, a valid email and a message of at least 10 characters.",
+  tooMany: "Too many messages from here. Please try again in a few minutes.",
+  failed: "Sorry, it couldn't be sent. Please email me directly:",
 };
 
 // Profiles linked in the footer (site only; the CV keeps just the email).

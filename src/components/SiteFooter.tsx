@@ -1,15 +1,18 @@
-import { footer, person, socials } from "@/content/site";
+import { person, socials } from "@/content/site";
+import ContactDialog from "./ContactDialog";
 import SocialIcon from "./SocialIcon";
 
 export default function SiteFooter() {
   return (
     <footer id="contact" className="border-t border-line">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-20 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <a href={`mailto:${person.email}`} className="font-display text-5xl font-extrabold tracking-[-0.035em] transition-colors hover:text-accent sm:text-6xl">
-            {footer.cta}
-          </a>
-          <p className="mt-3 text-muted">{person.email}</p>
+          <ContactDialog />
+          <p className="mt-3">
+            <a href={`mailto:${person.email}`} className="text-muted transition-colors hover:text-foreground">
+              {person.email}
+            </a>
+          </p>
         </div>
         <ul className="flex gap-3">
           {socials.map((s) => (
