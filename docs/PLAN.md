@@ -62,6 +62,7 @@
   - Footer heading wording settled with the user: "Good things start here." with a tilted manicule (printer's pointing hand) tapping at the full stop and "Send me a message" on hover; pop-up title "Let's connect." (see `docs/DESIGN.md`).
   - Resend key added by the user (2026-12-04) to `.env.local` and to Vercel (Production and Preview). Real send test: delivered to the owner's Gmail.
   - Checks: lint, typecheck, build, impeccable detect (only the known hero-headline note), `npm audit` (0), secret scan (no key outside `.env.local`), playwright-cli at 1440/1024/390 (no overflow, no console errors), form paths (sent, invalid, failed, too many, honeypot, typed values kept on failure).
+- After milestone 7 (user, 2026-12-04): browser tab icon is now TheNexus logo (`src/app/favicon.ico`, copied from TheNexus).
 - [ ] 8. Testing and fixes: unit tests for data/helpers, key flows, accessibility, mobile and desktop sizes, security checks
 - [ ] 9. Polish and release: SEO/meta tags, performance, deploy to Vercel
 
